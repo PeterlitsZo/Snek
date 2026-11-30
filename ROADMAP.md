@@ -18,4 +18,7 @@
 - [x] Support the command.
 - [x] Use pure-Rust DNS resolution for fetch and S3.
 - [x] Support the Semver class and version bump operations.
-- [x] Extend S3 with conditional writes, metadata, HEAD, deletion, and request timeouts.
+- [x] Extend S3 with conditional writes, metadata, HEAD, deletion, and request
+      timeouts.
+- [ ] Support `file(...).write(blob)` or `file(...).write(arrayBuffer)`.
+- [ ] Support create file.
