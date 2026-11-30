@@ -1,5 +1,27 @@
 # 參考
 
+## HTTP 請求
+
+支援標準的 fetch API。
+
+```ts
+let response = await fetch("https://example.com");
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.text());
+```
+
+## 主控台輸出
+
+支援標準的 console API。
+
+```ts
+console.log("Hello", { name: "Snek" });
+console.time("work");
+console.count("items");
+console.timeEnd("work");
+console.assert(1 + 1 === 2, "Unexpected result");
+```
+
 ## 執行命令
 
 直接執行命令，或用 `.text()` 取得輸出：
@@ -136,3 +158,42 @@ snek app.ts --help
 snek app.ts --version
 snek app.ts -- --name
 ```
+
+## 本機檔案互動
+
+```ts
+import { file } from "snek";
+
+let notes = file("notes.txt");
+await notes.write("Hello\n");
+await notes.append("Snek\n");
+console.log(await notes.text());
+console.log(await notes.exists());
+```
+
+可以透過 `file` 函式建立對應的檔案物件並與之互動。
+
+## 處理程序資訊
+
+```ts
+import { process } from "snek";
+
+console.log(process.cwd());
+process.env.APP_MODE = "development";
+process.exitCode = 0;
+```
+
+可以透過 `process` 物件取得處理程序相關資訊。
+
+## 版本號
+
+```ts
+import { Semver } from "snek";
+
+let version = new Semver("1.2.3");
+console.log(version.bump("patch").toString()); // "1.2.4"
+console.log(version.bump("preminor", "beta").toString()); // "1.3.0-beta.1"
+console.log(version.toString()); // "1.2.3"
+```
+
+提供 `Semver` 物件，支援解析和操作版本號。

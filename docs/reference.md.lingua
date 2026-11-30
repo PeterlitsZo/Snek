@@ -10,6 +10,64 @@
   _      "Reference")
 
 ## \(match lang
+  :zh_CN "HTTP 请求"
+  :zh_TW "HTTP 請求"
+  :ja_JP "HTTP リクエスト"
+  :ko_KR "HTTP 요청"
+  :es_ES "Solicitudes HTTP"
+  :fr_FR "Requêtes HTTP"
+  :de_DE "HTTP-Anfragen"
+  :pt_BR "Requisições HTTP"
+  _      "HTTP requests")
+
+\(match lang
+  :zh_CN "支持标准的 fetch API。"
+  :zh_TW "支援標準的 fetch API。"
+  :ja_JP "標準の fetch API をサポートしています。"
+  :ko_KR "표준 fetch API를 지원합니다."
+  :es_ES "Compatible con la API fetch estándar."
+  :fr_FR "L’API fetch standard est prise en charge."
+  :de_DE "Die standardmäßige fetch API wird unterstützt."
+  :pt_BR "Oferece suporte à API fetch padrão."
+  _      "The standard fetch API is supported.")
+
+```ts
+let response = await fetch("https://example.com");
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.text());
+```
+
+## \(match lang
+  :zh_CN "控制台输出"
+  :zh_TW "主控台輸出"
+  :ja_JP "コンソール出力"
+  :ko_KR "콘솔 출력"
+  :es_ES "Salida de consola"
+  :fr_FR "Sortie console"
+  :de_DE "Konsolenausgabe"
+  :pt_BR "Saída do console"
+  _      "Console output")
+
+\(match lang
+  :zh_CN "支持标准的 console API。"
+  :zh_TW "支援標準的 console API。"
+  :ja_JP "標準の console API をサポートしています。"
+  :ko_KR "표준 console API를 지원합니다."
+  :es_ES "Compatible con la API console estándar."
+  :fr_FR "L’API console standard est prise en charge."
+  :de_DE "Die standardmäßige console API wird unterstützt."
+  :pt_BR "Oferece suporte à API console padrão."
+  _      "The standard console API is supported.")
+
+```ts
+console.log("Hello", { name: "Snek" });
+console.time("work");
+console.count("items");
+console.timeEnd("work");
+console.assert(1 + 1 === 2, "Unexpected result");
+```
+
+## \(match lang
   :zh_CN "执行命令"
   :zh_TW "執行命令"
   :ja_JP "コマンドの実行"
@@ -363,3 +421,96 @@ snek app.ts --help
 snek app.ts --version
 snek app.ts -- --name
 ```
+
+## \(match lang
+  :zh_CN "本地文件交互"
+  :zh_TW "本機檔案互動"
+  :ja_JP "ローカルファイルの操作"
+  :ko_KR "로컬 파일 작업"
+  :es_ES "Trabajar con archivos locales"
+  :fr_FR "Manipuler des fichiers locaux"
+  :de_DE "Mit lokalen Dateien arbeiten"
+  :pt_BR "Trabalhar com arquivos locais"
+  _      "Working with local files")
+
+```ts
+import { file } from "snek";
+
+let notes = file("notes.txt");
+await notes.write("Hello\n");
+await notes.append("Snek\n");
+console.log(await notes.text());
+console.log(await notes.exists());
+```
+
+\(match lang
+  :zh_CN "可以通过 `file` 函数创建对应的文件对象并交互。"
+  :zh_TW "可以透過 `file` 函式建立對應的檔案物件並與之互動。"
+  :ja_JP "`file` 関数でファイルオブジェクトを作成し、操作できます。"
+  :ko_KR "`file` 함수로 파일 객체를 생성하고 조작할 수 있습니다."
+  :es_ES "Puedes crear un objeto de archivo con la función `file` e interactuar con él."
+  :fr_FR "Vous pouvez créer un objet fichier avec la fonction `file` et le manipuler."
+  :de_DE "Mit der Funktion `file` kannst du ein Dateiobjekt erstellen und damit arbeiten."
+  :pt_BR "Você pode criar um objeto de arquivo com a função `file` e interagir com ele."
+  _      "Use the `file` function to create a file object and interact with it.")
+
+## \(match lang
+  :zh_CN "进程信息"
+  :zh_TW "處理程序資訊"
+  :ja_JP "プロセス情報"
+  :ko_KR "프로세스 정보"
+  :es_ES "Información del proceso"
+  :fr_FR "Informations sur le processus"
+  :de_DE "Prozessinformationen"
+  :pt_BR "Informações do processo"
+  _      "Process information")
+
+```ts
+import { process } from "snek";
+
+console.log(process.cwd());
+process.env.APP_MODE = "development";
+process.exitCode = 0;
+```
+
+\(match lang
+  :zh_CN "可以通过 `process` 对象了解进程相关信息。"
+  :zh_TW "可以透過 `process` 物件取得處理程序相關資訊。"
+  :ja_JP "`process` オブジェクトでプロセスに関する情報を取得できます。"
+  :ko_KR "`process` 객체로 프로세스 관련 정보를 확인할 수 있습니다."
+  :es_ES "Puedes obtener información del proceso mediante el objeto `process`."
+  :fr_FR "Vous pouvez obtenir des informations sur le processus avec l’objet `process`."
+  :de_DE "Über das Objekt `process` kannst du Informationen zum Prozess abrufen."
+  :pt_BR "Você pode obter informações do processo com o objeto `process`."
+  _      "Use the `process` object to access process information.")
+
+## \(match lang
+  :zh_CN "版本号"
+  :zh_TW "版本號"
+  :ja_JP "バージョン番号"
+  :ko_KR "버전 번호"
+  :es_ES "Números de versión"
+  :fr_FR "Numéros de version"
+  :de_DE "Versionsnummern"
+  :pt_BR "Números de versão"
+  _      "Version numbers")
+
+```ts
+import { Semver } from "snek";
+
+let version = new Semver("1.2.3");
+console.log(version.bump("patch").toString()); // "1.2.4"
+console.log(version.bump("preminor", "beta").toString()); // "1.3.0-beta.1"
+console.log(version.toString()); // "1.2.3"
+```
+
+\(match lang
+  :zh_CN "提供 `Semver` 对象，支持解析和操作版本号。"
+  :zh_TW "提供 `Semver` 物件，支援解析和操作版本號。"
+  :ja_JP "バージョン番号の解析と操作に使える `Semver` オブジェクトを提供しています。"
+  :ko_KR "버전 번호를 파싱하고 조작할 수 있는 `Semver` 객체를 제공합니다."
+  :es_ES "Ofrecemos el objeto `Semver` para analizar y manipular números de versión."
+  :fr_FR "L’objet `Semver` permet d’analyser et de manipuler les numéros de version."
+  :de_DE "Das Objekt `Semver` ermöglicht das Parsen und Bearbeiten von Versionsnummern."
+  :pt_BR "O objeto `Semver` permite analisar e manipular números de versão."
+  _      "The `Semver` object supports parsing and manipulating version numbers.")

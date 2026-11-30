@@ -1,5 +1,27 @@
 # Referenz
 
+## HTTP-Anfragen
+
+Die standardmäßige fetch API wird unterstützt.
+
+```ts
+let response = await fetch("https://example.com");
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.text());
+```
+
+## Konsolenausgabe
+
+Die standardmäßige console API wird unterstützt.
+
+```ts
+console.log("Hello", { name: "Snek" });
+console.time("work");
+console.count("items");
+console.timeEnd("work");
+console.assert(1 + 1 === 2, "Unexpected result");
+```
+
 ## Befehle ausführen
 
 Führe einen Befehl aus oder lies seine Ausgabe mit `.text()`:
@@ -140,3 +162,42 @@ snek app.ts --help
 snek app.ts --version
 snek app.ts -- --name
 ```
+
+## Mit lokalen Dateien arbeiten
+
+```ts
+import { file } from "snek";
+
+let notes = file("notes.txt");
+await notes.write("Hello\n");
+await notes.append("Snek\n");
+console.log(await notes.text());
+console.log(await notes.exists());
+```
+
+Mit der Funktion `file` kannst du ein Dateiobjekt erstellen und damit arbeiten.
+
+## Prozessinformationen
+
+```ts
+import { process } from "snek";
+
+console.log(process.cwd());
+process.env.APP_MODE = "development";
+process.exitCode = 0;
+```
+
+Über das Objekt `process` kannst du Informationen zum Prozess abrufen.
+
+## Versionsnummern
+
+```ts
+import { Semver } from "snek";
+
+let version = new Semver("1.2.3");
+console.log(version.bump("patch").toString()); // "1.2.4"
+console.log(version.bump("preminor", "beta").toString()); // "1.3.0-beta.1"
+console.log(version.toString()); // "1.2.3"
+```
+
+Das Objekt `Semver` ermöglicht das Parsen und Bearbeiten von Versionsnummern.

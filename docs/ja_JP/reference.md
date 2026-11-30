@@ -1,5 +1,27 @@
 # リファレンス
 
+## HTTP リクエスト
+
+標準の fetch API をサポートしています。
+
+```ts
+let response = await fetch("https://example.com");
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.text());
+```
+
+## コンソール出力
+
+標準の console API をサポートしています。
+
+```ts
+console.log("Hello", { name: "Snek" });
+console.time("work");
+console.count("items");
+console.timeEnd("work");
+console.assert(1 + 1 === 2, "Unexpected result");
+```
+
 ## コマンドの実行
 
 コマンドを実行するか、`.text()` で出力を取得します。
@@ -139,3 +161,42 @@ snek app.ts --help
 snek app.ts --version
 snek app.ts -- --name
 ```
+
+## ローカルファイルの操作
+
+```ts
+import { file } from "snek";
+
+let notes = file("notes.txt");
+await notes.write("Hello\n");
+await notes.append("Snek\n");
+console.log(await notes.text());
+console.log(await notes.exists());
+```
+
+`file` 関数でファイルオブジェクトを作成し、操作できます。
+
+## プロセス情報
+
+```ts
+import { process } from "snek";
+
+console.log(process.cwd());
+process.env.APP_MODE = "development";
+process.exitCode = 0;
+```
+
+`process` オブジェクトでプロセスに関する情報を取得できます。
+
+## バージョン番号
+
+```ts
+import { Semver } from "snek";
+
+let version = new Semver("1.2.3");
+console.log(version.bump("patch").toString()); // "1.2.4"
+console.log(version.bump("preminor", "beta").toString()); // "1.3.0-beta.1"
+console.log(version.toString()); // "1.2.3"
+```
+
+バージョン番号の解析と操作に使える `Semver` オブジェクトを提供しています。
