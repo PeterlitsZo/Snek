@@ -20,11 +20,21 @@ pub(super) fn template_shell(args: &[JsValue], context: &mut Context) -> JsResul
     let mut lexer = ShellLexer::default();
     for (index, argument) in args.iter().enumerate() {
         if index != 0 {
-            let value = argument
-                .to_string(context)?
-                .to_std_string()
-                .map_err(|_| shell_error("shell argument contains invalid Unicode"))?;
-            lexer.interpolate(&value);
+            if let Some(array) = argument
+                .as_object()
+                .and_then(|object| JsArray::from_object(object).ok())
+            {
+                let length = array.length(context)?;
+                for index in 0..length {
+                    if index != 0 {
+                        lexer.push_word();
+                    }
+                    let value = array.get(index, context)?;
+                    interpolate(&mut lexer, &value, context)?;
+                }
+            } else {
+                interpolate(&mut lexer, argument, context)?;
+            }
         }
         let text = raw.get(index as u32, context)?;
         let text = text
@@ -35,6 +45,15 @@ pub(super) fn template_shell(args: &[JsValue], context: &mut Context) -> JsResul
         lexer.segment(&text).map_err(shell_error)?;
     }
     lexer.finish().map_err(shell_error)
+}
+
+fn interpolate(lexer: &mut ShellLexer, value: &JsValue, context: &mut Context) -> JsResult<()> {
+    let value = value
+        .to_string(context)?
+        .to_std_string()
+        .map_err(|_| shell_error("shell argument contains invalid Unicode"))?;
+    lexer.interpolate(&value);
+    Ok(())
 }
 
 /// Splits a template into a command and arguments; interpolated values stay literal.

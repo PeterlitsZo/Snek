@@ -6,6 +6,9 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Expand array interpolations in `$` into separate literal arguments, preserving
+  empty strings and special characters and omitting empty arrays.
+
 - Support the `exit` builtin for `$` with exit codes from 0 to 255, including
   captured output and line streaming, without terminating the script.
 

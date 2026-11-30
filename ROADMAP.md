@@ -4,6 +4,7 @@
 
 - [ ] Support run `.js` file.
 - [x] Support the `cd` command for `$`.
+- [x] Support array interpolation as separate literal arguments for `$`.
 - [x] Support the `.nothrow()` method, and `exitCode` field for `$`.
 - [ ] A better reference document.
 - [x] Support `import.meta.*` (like `dir`, `file`, `path`, etc.)
