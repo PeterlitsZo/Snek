@@ -4,16 +4,20 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0-alpha.4] - 2026-11-30
+
 ### Added
 
 - Expand array interpolations in `$` into separate literal arguments, preserving
   empty strings and special characters and omitting empty arrays.
-
 - Support the `exit` builtin for `$` with exit codes from 0 to 255, including
   captured output and line streaming, without terminating the script.
-
 - Add `process.exit(code?)` to exit immediately with an integer code from 0 to
   255, defaulting to `process.exitCode`, without waiting for pending work.
+
+### Changed
+
+- Reorganize localized documentation and add agent guidance.
 
 ## [0.2.0-alpha.3] - 2026-11-25
 
@@ -21,7 +25,6 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Extend S3 with conditional uploads, metadata, configurable request timeouts,
   HEAD statistics, existence checks, deletion, binary helpers, and file presigning.
-
 - Added the immutable `Semver` class with version parsing, bump operations, and string conversion.
 
 ### Fixed
@@ -43,10 +46,8 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Add lazy `file()` references with asynchronous text, JSON, binary, and Blob
   reads, overwrite and append writes, and existence checks.
-
 - Support CAC-style CLI commands, aliases, positional arguments, command options,
   and synchronous or asynchronous actions.
-
 - Support `import.meta.dir`, `file`, `path`, and `url` with TypeScript
   declarations.
 
@@ -71,6 +72,9 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Initial release of Snek.
 
-[Unreleased]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.1...HEAD
+[Unreleased]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.4...HEAD
+[0.2.0-alpha.4]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.3...v0.2.0-alpha.4
+[0.2.0-alpha.3]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.2...v0.2.0-alpha.3
+[0.2.0-alpha.2]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.1...v0.2.0-alpha.2
 [0.2.0-alpha.1]: https://github.com/PeterlitsZo/Snek/compare/v0.1.0...v0.2.0-alpha.1
 [0.1.0]: https://github.com/PeterlitsZo/Snek/releases/tag/v0.1.0
