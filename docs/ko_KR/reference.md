@@ -1,36 +1,8 @@
-# Snek
+# 레퍼런스
 
-Snek est un ensemble d’outils pratiques offrant une interface d’exécution
-TypeScript.
+## 명령 실행
 
-Prenons le script suivant :
-
-```ts
-import { $ } from "snek";
-
-let output = await $`echo "Hello World"`.text();
-console.log(JSON.stringify(output));
-```
-
-Ce script exécute la commande `echo "Hello World"`, capture la sortie standard
-et la stocke dans la variable `output`. Vous pouvez ensuite utiliser `JSON`,
-`console` ou d’autres outils pour la traiter.
-
-## Installation
-
-Exécutez la commande suivante pour installer Snek :
-
-```bash
-curl -fsSL https://peterlits.net/snek/install.sh | bash
-```
-
-Par défaut, Snek est installé dans `~/.local/bin/`.
-
-## Référence
-
-### Exécuter des commandes
-
-Exécutez une commande ou récupérez sa sortie avec `.text()` :
+명령을 실행하거나 `.text()`로 출력을 가져옵니다:
 
 ```ts
 import { $ } from "snek";
@@ -42,7 +14,7 @@ let output = await $`echo ${name}`.text();
 console.log(output); // "Snek\n"
 ```
 
-Si la commande produit du JSON, vous pouvez le parser directement :
+명령이 JSON을 출력하면 바로 파싱할 수 있습니다:
 
 ```ts
 import { $ } from "snek";
@@ -51,7 +23,7 @@ let data = await $`echo '{"name":"Snek"}'`.json<{ name: string }>();
 console.log(data.name); // "Snek"
 ```
 
-Lisez la sortie ligne par ligne :
+출력을 한 줄씩 읽습니다:
 
 ```ts
 import { $ } from "snek";
@@ -61,10 +33,10 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-### Manipuler des données binaires
+## 바이너리 데이터 처리
 
-Un `Buffer` est modifiable octet par octet. Un `Blob` conserve les données de sa
-création, même si le buffer original change :
+`Buffer`는 바이트 단위로 수정할 수 있습니다. `Blob`은 생성 시점의 데이터를
+보관하므로 원본 buffer를 수정해도 바뀌지 않습니다:
 
 ```ts
 import { Buffer, Blob } from "snek";
@@ -81,9 +53,9 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-### Accéder à S3
+## S3 접근
 
-Renseignez vos identifiants et le nom du bucket pour lire et écrire des objets :
+자신의 자격 증명과 버킷 이름을 입력하면 객체를 읽고 쓸 수 있습니다:
 
 ```ts
 import { S3Client } from "snek";
@@ -106,11 +78,11 @@ let url = s3.presign("hello.txt", {
 console.log(url);
 ```
 
-Ce lien de téléchargement expire après une heure. Passez `method` à `"PUT"` pour
-générer un lien d’envoi.
+이 다운로드 링크는 한 시간 후 만료됩니다. `method`를 `"PUT"`으로 바꾸면 업로드
+링크를 생성합니다.
 
-Pour un service compatible S3, ajoutez `endpoint` à la configuration du client.
-Par exemple, pour Cloudflare R2 :
+S3 호환 서비스에 연결하려면 클라이언트 설정에 `endpoint`를 추가합니다.
+Cloudflare R2의 예입니다:
 
 ```ts
 import { S3Client } from "snek";
@@ -126,9 +98,9 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-### Arguments de ligne de commande
+## 명령줄 인수
 
-Vous pouvez accéder aux arguments de ligne de commande avec `argv`.
+`argv`로 명령줄 인수를 가져올 수 있습니다.
 
 ```ts
 import { argv } from "snek";
@@ -136,8 +108,8 @@ import { argv } from "snek";
 console.log(argv); // [ SNEK_PATH, SCRIPT_PATH, "--hello", "world" ]
 ```
 
-Nous proposons `Cli` pour analyser les arguments de ligne de commande. Son API s’inspire de
-[cac](https://github.com/cacjs/cac). Voici comment l’utiliser :
+명령줄 인수를 파싱하는 `Cli`를 제공합니다. API는
+[cac](https://github.com/cacjs/cac)를 참고했으며 다음과 같이 사용할 수 있습니다:
 
 ```ts
 import { Cli } from "snek";
@@ -159,7 +131,7 @@ const parsed = cli.parse();
 console.log(parsed);
 ```
 
-Vous pouvez ensuite utiliser le script ainsi.
+이제 다음과 같이 실행할 수 있습니다.
 
 ```sh
 snek app.ts --type web --name Alice

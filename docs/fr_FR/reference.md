@@ -1,34 +1,8 @@
-# Snek
+# Référence
 
-Snek は、TypeScript ランタイムインターフェースを備えた実用的なツール集です。
+## Exécuter des commandes
 
-次のスクリプトを例に説明します。
-
-```ts
-import { $ } from "snek";
-
-let output = await $`echo "Hello World"`.text();
-console.log(JSON.stringify(output));
-```
-
-このスクリプトは `echo "Hello World"` コマンドを実行し、標準出力を変数 `output`
-に格納します。その後、`JSON` や `console` などでさらに処理できます。
-
-## インストール
-
-次のコマンドを実行してインストールします。
-
-```bash
-curl -fsSL https://peterlits.net/snek/install.sh | bash
-```
-
-デフォルトでは、`~/.local/bin/` にインストールされます。
-
-## リファレンス
-
-### コマンドの実行
-
-コマンドを実行するか、`.text()` で出力を取得します。
+Exécutez une commande ou récupérez sa sortie avec `.text()` :
 
 ```ts
 import { $ } from "snek";
@@ -40,7 +14,7 @@ let output = await $`echo ${name}`.text();
 console.log(output); // "Snek\n"
 ```
 
-コマンドが JSON を出力する場合は、そのまま解析できます。
+Si la commande produit du JSON, vous pouvez le parser directement :
 
 ```ts
 import { $ } from "snek";
@@ -49,7 +23,7 @@ let data = await $`echo '{"name":"Snek"}'`.json<{ name: string }>();
 console.log(data.name); // "Snek"
 ```
 
-出力を一行ずつ読み取ります。
+Lisez la sortie ligne par ligne :
 
 ```ts
 import { $ } from "snek";
@@ -59,10 +33,10 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-### バイナリデータの操作
+## Manipuler des données binaires
 
-`Buffer` はバイト単位で変更できます。`Blob` は作成時のデータを保持し、元の
-buffer を変更しても影響を受けません。
+Un `Buffer` est modifiable octet par octet. Un `Blob` conserve les données de sa
+création, même si le buffer original change :
 
 ```ts
 import { Buffer, Blob } from "snek";
@@ -79,9 +53,9 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-### S3 へのアクセス
+## Accéder à S3
 
-自分の認証情報とバケット名を設定すると、オブジェクトを読み書きできます。
+Renseignez vos identifiants et le nom du bucket pour lire et écrire des objets :
 
 ```ts
 import { S3Client } from "snek";
@@ -104,11 +78,11 @@ let url = s3.presign("hello.txt", {
 console.log(url);
 ```
 
-このダウンロードリンクは 1 時間後に期限切れになります。`method` を `"PUT"` にす
-ると、アップロードリンクを生成できます。
+Ce lien de téléchargement expire après une heure. Passez `method` à `"PUT"` pour
+générer un lien d’envoi.
 
-S3 互換サービスに接続するには、クライアント設定に `endpoint` を追加します。
-Cloudflare R2 の場合：
+Pour un service compatible S3, ajoutez `endpoint` à la configuration du client.
+Par exemple, pour Cloudflare R2 :
 
 ```ts
 import { S3Client } from "snek";
@@ -124,9 +98,9 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-### コマンドライン引数
+## Arguments de ligne de commande
 
-`argv` でコマンドライン引数を取得できます。
+Vous pouvez accéder aux arguments de ligne de commande avec `argv`.
 
 ```ts
 import { argv } from "snek";
@@ -134,8 +108,8 @@ import { argv } from "snek";
 console.log(argv); // [ SNEK_PATH, SCRIPT_PATH, "--hello", "world" ]
 ```
 
-コマンドライン引数を解析するために `Cli` を提供しています。API は
-[cac](https://github.com/cacjs/cac) を参考にしており、次のように使用できます。
+Nous proposons `Cli` pour analyser les arguments de ligne de commande. Son API s’inspire de
+[cac](https://github.com/cacjs/cac). Voici comment l’utiliser :
 
 ```ts
 import { Cli } from "snek";
@@ -157,7 +131,7 @@ const parsed = cli.parse();
 console.log(parsed);
 ```
 
-次のように実行できます。
+Vous pouvez ensuite utiliser le script ainsi.
 
 ```sh
 snek app.ts --type web --name Alice

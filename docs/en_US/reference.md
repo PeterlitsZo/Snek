@@ -1,34 +1,6 @@
-# Snek
+# Reference
 
-Snek is a collection of practical tools that provides a TypeScript runtime
-interface.
-
-Consider the following script:
-
-```ts
-import { $ } from "snek";
-
-let output = await $`echo "Hello World"`.text();
-console.log(JSON.stringify(output));
-```
-
-The script runs the `echo "Hello World"` command, captures its standard output,
-and stores it in the `output` variable. You can then use `JSON`, `console`, and
-other tools to process it further.
-
-## Installation
-
-Run the following command to install Snek:
-
-```bash
-curl -fsSL https://peterlits.net/snek/install.sh | bash
-```
-
-By default, Snek is installed in `~/.local/bin/`.
-
-## Reference
-
-### Running commands
+## Running commands
 
 Run a command, or use `.text()` to get its output:
 
@@ -61,7 +33,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-### Working with binary data
+## Working with binary data
 
 You can modify a `Buffer` byte by byte. A `Blob` keeps the data from when it was
 created, even if the original buffer changes:
@@ -81,7 +53,7 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-### Accessing S3
+## Accessing S3
 
 Enter your credentials and bucket name to read and write objects:
 
@@ -126,7 +98,7 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-### Command-line arguments
+## Command-line arguments
 
 You can access command-line arguments through `argv`.
 

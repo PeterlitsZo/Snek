@@ -1,36 +1,8 @@
-# Snek
+# 参考
 
-Snek é uma coleção de ferramentas práticas que oferece uma interface de execução
-para TypeScript.
+## 执行命令
 
-Considere o seguinte script:
-
-```ts
-import { $ } from "snek";
-
-let output = await $`echo "Hello World"`.text();
-console.log(JSON.stringify(output));
-```
-
-O script executa o comando `echo "Hello World"`, captura a saída padrão e a
-armazena na variável `output`. Depois, você pode usar `JSON`, `console` e outras
-ferramentas para processá-la.
-
-## Instalação
-
-Execute o seguinte comando para instalar o Snek:
-
-```bash
-curl -fsSL https://peterlits.net/snek/install.sh | bash
-```
-
-Por padrão, o Snek é instalado em `~/.local/bin/`.
-
-## Referência
-
-### Executar comandos
-
-Execute um comando ou use `.text()` para obter a saída:
+直接执行命令，或用 `.text()` 拿到输出：
 
 ```ts
 import { $ } from "snek";
@@ -42,7 +14,7 @@ let output = await $`echo ${name}`.text();
 console.log(output); // "Snek\n"
 ```
 
-Se o comando produzir JSON, você pode interpretá-lo diretamente:
+命令输出 JSON 时，可以直接解析：
 
 ```ts
 import { $ } from "snek";
@@ -51,7 +23,7 @@ let data = await $`echo '{"name":"Snek"}'`.json<{ name: string }>();
 console.log(data.name); // "Snek"
 ```
 
-Leia a saída linha por linha:
+逐行读取输出：
 
 ```ts
 import { $ } from "snek";
@@ -61,10 +33,9 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-### Trabalhar com dados binários
+## 处理二进制数据
 
-Um `Buffer` pode ser alterado byte a byte. Um `Blob` mantém os dados da criação,
-mesmo que o buffer original seja alterado:
+`Buffer` 可以按字节修改；`Blob` 保存创建时的数据，不随原始 buffer 改变：
 
 ```ts
 import { Buffer, Blob } from "snek";
@@ -81,9 +52,9 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-### Acessar o S3
+## 访问 S3
 
-Preencha suas credenciais e o nome do bucket para ler e gravar objetos:
+填入自己的凭据和存储桶名称，就可以读写对象：
 
 ```ts
 import { S3Client } from "snek";
@@ -106,11 +77,9 @@ let url = s3.presign("hello.txt", {
 console.log(url);
 ```
 
-O link de download expira em uma hora. Altere `method` para `"PUT"` para gerar
-um link de upload.
+这里生成的下载链接一小时后过期。将 `method` 改成 `"PUT"` 可生成上传链接。
 
-Para conectar a um serviço compatível com S3, adicione `endpoint` à configuração
-do cliente. Por exemplo, para o Cloudflare R2:
+连接兼容 S3 的服务时，在客户端配置中添加 `endpoint`。例如 Cloudflare R2：
 
 ```ts
 import { S3Client } from "snek";
@@ -126,9 +95,9 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-### Argumentos de linha de comando
+## 命令行参数
 
-Você pode obter os argumentos de linha de comando com `argv`.
+你可以通过 `argv` 来获取命令行参数。
 
 ```ts
 import { argv } from "snek";
@@ -136,8 +105,8 @@ import { argv } from "snek";
 console.log(argv); // [ SNEK_PATH, SCRIPT_PATH, "--hello", "world" ]
 ```
 
-Oferecemos `Cli` para analisar os argumentos de linha de comando. Sua API se inspira em
-[cac](https://github.com/cacjs/cac) e pode ser usada assim:
+我们提供 `Cli` 用于解析命令行参数。它的 API 参考
+[cac](https://github.com/cacjs/cac)，你可以这样使用它：
 
 ```ts
 import { Cli } from "snek";
@@ -159,7 +128,7 @@ const parsed = cli.parse();
 console.log(parsed);
 ```
 
-Depois, você pode interagir com o script assim.
+之后我们可以这样和它交互。
 
 ```sh
 snek app.ts --type web --name Alice

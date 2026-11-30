@@ -1,0 +1,24 @@
+# LLM.txt
+
+Snek is designed to replace shell scripts. It lets you write scripts in
+TypeScript.
+
+## Capabilities
+
+Import the capabilities you need as follows:
+
+```ts
+import { $ } from "snek";
+
+let output = await $`echo "Hello World"`.text();
+```
+
+See the [reference](./reference.md) for all the capabilities Snek provides.
+
+## Conventions
+
+To write a good Snek script:
+
+- Use `$` to invoke other programs.
+- Use `S3Client` to access S3 services.
+- Use `Cli` to parse command-line arguments.

@@ -1,34 +1,8 @@
-# Snek
+# 參考
 
-Snek은 TypeScript 런타임 인터페이스를 제공하는 실용적인 도구 모음입니다.
+## 執行命令
 
-다음 스크립트를 예로 들어 보겠습니다:
-
-```ts
-import { $ } from "snek";
-
-let output = await $`echo "Hello World"`.text();
-console.log(JSON.stringify(output));
-```
-
-이 스크립트는 `echo "Hello World"` 명령을 실행하고 표준 출력을 캡처하여 `output`
-변수에 저장합니다. 이후 `JSON`, `console` 등을 사용해 추가로 처리할 수 있습니다.
-
-## 설치
-
-다음 명령을 실행하여 설치합니다:
-
-```bash
-curl -fsSL https://peterlits.net/snek/install.sh | bash
-```
-
-기본적으로 `~/.local/bin/`에 설치됩니다.
-
-## 레퍼런스
-
-### 명령 실행
-
-명령을 실행하거나 `.text()`로 출력을 가져옵니다:
+直接執行命令，或用 `.text()` 取得輸出：
 
 ```ts
 import { $ } from "snek";
@@ -40,7 +14,7 @@ let output = await $`echo ${name}`.text();
 console.log(output); // "Snek\n"
 ```
 
-명령이 JSON을 출력하면 바로 파싱할 수 있습니다:
+命令輸出 JSON 時，可以直接解析：
 
 ```ts
 import { $ } from "snek";
@@ -49,7 +23,7 @@ let data = await $`echo '{"name":"Snek"}'`.json<{ name: string }>();
 console.log(data.name); // "Snek"
 ```
 
-출력을 한 줄씩 읽습니다:
+逐行讀取輸出：
 
 ```ts
 import { $ } from "snek";
@@ -59,10 +33,9 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-### 바이너리 데이터 처리
+## 處理二進位資料
 
-`Buffer`는 바이트 단위로 수정할 수 있습니다. `Blob`은 생성 시점의 데이터를
-보관하므로 원본 buffer를 수정해도 바뀌지 않습니다:
+`Buffer` 可以逐位元組修改；`Blob` 保留建立時的資料，不隨原始 buffer 改變：
 
 ```ts
 import { Buffer, Blob } from "snek";
@@ -79,9 +52,9 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-### S3 접근
+## 存取 S3
 
-자신의 자격 증명과 버킷 이름을 입력하면 객체를 읽고 쓸 수 있습니다:
+填入自己的憑證和儲存桶名稱，就可以讀寫物件：
 
 ```ts
 import { S3Client } from "snek";
@@ -104,11 +77,9 @@ let url = s3.presign("hello.txt", {
 console.log(url);
 ```
 
-이 다운로드 링크는 한 시간 후 만료됩니다. `method`를 `"PUT"`으로 바꾸면 업로드
-링크를 생성합니다.
+這裡產生的下載連結一小時後到期。將 `method` 改成 `"PUT"` 可產生上傳連結。
 
-S3 호환 서비스에 연결하려면 클라이언트 설정에 `endpoint`를 추가합니다.
-Cloudflare R2의 예입니다:
+連接相容 S3 的服務時，在用戶端設定中加入 `endpoint`。例如 Cloudflare R2：
 
 ```ts
 import { S3Client } from "snek";
@@ -124,9 +95,9 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-### 명령줄 인수
+## 命令列參數
 
-`argv`로 명령줄 인수를 가져올 수 있습니다.
+你可以透過 `argv` 取得命令列參數。
 
 ```ts
 import { argv } from "snek";
@@ -134,8 +105,8 @@ import { argv } from "snek";
 console.log(argv); // [ SNEK_PATH, SCRIPT_PATH, "--hello", "world" ]
 ```
 
-명령줄 인수를 파싱하는 `Cli`를 제공합니다. API는
-[cac](https://github.com/cacjs/cac)를 참고했으며 다음과 같이 사용할 수 있습니다:
+我們提供 `Cli` 用於解析命令列參數。它的 API 參考
+[cac](https://github.com/cacjs/cac)，你可以這樣使用它：
 
 ```ts
 import { Cli } from "snek";
@@ -157,7 +128,7 @@ const parsed = cli.parse();
 console.log(parsed);
 ```
 
-이제 다음과 같이 실행할 수 있습니다.
+接著我們可以這樣與它互動。
 
 ```sh
 snek app.ts --type web --name Alice

@@ -1,36 +1,8 @@
-# Snek
+# Referencia
 
-Snek ist eine Sammlung praktischer Werkzeuge mit einer
-TypeScript-Laufzeitschnittstelle.
+## Ejecutar comandos
 
-Betrachten wir das folgende Skript:
-
-```ts
-import { $ } from "snek";
-
-let output = await $`echo "Hello World"`.text();
-console.log(JSON.stringify(output));
-```
-
-Das Skript führt den Befehl `echo "Hello World"` aus, erfasst die
-Standardausgabe und speichert sie in der Variablen `output`. Anschließend kannst
-du sie mit `JSON`, `console` und anderen Werkzeugen weiterverarbeiten.
-
-## Installation
-
-Führe den folgenden Befehl aus, um Snek zu installieren:
-
-```bash
-curl -fsSL https://peterlits.net/snek/install.sh | bash
-```
-
-Standardmäßig wird Snek unter `~/.local/bin/` installiert.
-
-## Referenz
-
-### Befehle ausführen
-
-Führe einen Befehl aus oder lies seine Ausgabe mit `.text()`:
+Ejecuta un comando o usa `.text()` para obtener su salida:
 
 ```ts
 import { $ } from "snek";
@@ -42,7 +14,7 @@ let output = await $`echo ${name}`.text();
 console.log(output); // "Snek\n"
 ```
 
-Wenn der Befehl JSON ausgibt, kannst du es direkt parsen:
+Si el comando devuelve JSON, puedes analizarlo directamente:
 
 ```ts
 import { $ } from "snek";
@@ -51,7 +23,7 @@ let data = await $`echo '{"name":"Snek"}'`.json<{ name: string }>();
 console.log(data.name); // "Snek"
 ```
 
-Lies die Ausgabe zeilenweise:
+Lee la salida línea por línea:
 
 ```ts
 import { $ } from "snek";
@@ -61,10 +33,10 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-### Binärdaten verarbeiten
+## Trabajar con datos binarios
 
-Ein `Buffer` lässt sich byteweise ändern. Ein `Blob` behält die Daten vom
-Zeitpunkt seiner Erstellung, auch wenn sich der ursprüngliche Buffer ändert:
+Puedes modificar un `Buffer` byte a byte. Un `Blob` conserva los datos de su
+creación, aunque cambie el buffer original:
 
 ```ts
 import { Buffer, Blob } from "snek";
@@ -81,10 +53,9 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-### Auf S3 zugreifen
+## Acceder a S3
 
-Trage deine Zugangsdaten und den Bucket-Namen ein, um Objekte zu lesen und zu
-schreiben:
+Introduce tus credenciales y el nombre del bucket para leer y escribir objetos:
 
 ```ts
 import { S3Client } from "snek";
@@ -107,11 +78,11 @@ let url = s3.presign("hello.txt", {
 console.log(url);
 ```
 
-Der Download-Link läuft nach einer Stunde ab. Setze `method` auf `"PUT"`, um
-einen Upload-Link zu erzeugen.
+El enlace de descarga caduca en una hora. Cambia `method` a `"PUT"` para generar
+un enlace de subida.
 
-Für einen S3-kompatiblen Dienst ergänzt du `endpoint` in der
-Client-Konfiguration. Zum Beispiel für Cloudflare R2:
+Para conectar con un servicio compatible con S3, añade `endpoint` a la
+configuración del cliente. Por ejemplo, para Cloudflare R2:
 
 ```ts
 import { S3Client } from "snek";
@@ -127,9 +98,9 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-### Kommandozeilenargumente
+## Argumentos de línea de comandos
 
-Mit `argv` kannst du die Kommandozeilenargumente abrufen.
+Puedes obtener los argumentos de línea de comandos mediante `argv`.
 
 ```ts
 import { argv } from "snek";
@@ -137,8 +108,8 @@ import { argv } from "snek";
 console.log(argv); // [ SNEK_PATH, SCRIPT_PATH, "--hello", "world" ]
 ```
 
-Wir stellen `Cli` zum Parsen von Kommandozeilenargumenten bereit. Die API orientiert sich an
-[cac](https://github.com/cacjs/cac). So kannst du sie verwenden:
+Ofrecemos `Cli` para analizar los argumentos de línea de comandos. Su API se basa en
+[cac](https://github.com/cacjs/cac) y puedes usarla así:
 
 ```ts
 import { Cli } from "snek";
@@ -160,7 +131,7 @@ const parsed = cli.parse();
 console.log(parsed);
 ```
 
-Anschließend kannst du das Skript so aufrufen.
+Después, puedes interactuar con el script así.
 
 ```sh
 snek app.ts --type web --name Alice
