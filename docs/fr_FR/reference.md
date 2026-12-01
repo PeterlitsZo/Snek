@@ -1,6 +1,18 @@
 # Référence
 
-## Requêtes HTTP
+## Table des matières
+
+- [Requêtes HTTP](#http)
+- [Console](#console)
+- [Exécuter des commandes](#run-command)
+- [Manipuler des données binaires](#binary-data)
+- [Accéder à S3](#s3)
+- [Arguments de ligne de commande](#cli)
+- [Manipuler des fichiers locaux](#file)
+- [Informations sur le processus](#process)
+- [Numéros de version](#semver)
+
+<h2 id="http">Requêtes HTTP</h2>
 
 L’API fetch standard est prise en charge.
 
@@ -10,7 +22,7 @@ if (!response.ok) throw new Error(`HTTP ${response.status}`);
 console.log(await response.text());
 ```
 
-## Sortie console
+<h2 id="console">Console</h2>
 
 L’API console standard est prise en charge.
 
@@ -22,7 +34,7 @@ console.timeEnd("work");
 console.assert(1 + 1 === 2, "Unexpected result");
 ```
 
-## Exécuter des commandes
+<h2 id="run-command">Exécuter des commandes</h2>
 
 Exécutez une commande ou récupérez sa sortie avec `.text()` :
 
@@ -55,7 +67,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-## Manipuler des données binaires
+<h2 id="binary-data">Manipuler des données binaires</h2>
 
 Un `Buffer` est modifiable octet par octet. Un `Blob` conserve les données de sa
 création, même si le buffer original change :
@@ -75,7 +87,7 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-## Accéder à S3
+<h2 id="s3">Accéder à S3</h2>
 
 Renseignez vos identifiants et le nom du bucket pour lire et écrire des objets :
 
@@ -120,7 +132,7 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-## Arguments de ligne de commande
+<h2 id="cli">Arguments de ligne de commande</h2>
 
 Vous pouvez accéder aux arguments de ligne de commande avec `argv`.
 
@@ -162,7 +174,7 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
-## Manipuler des fichiers locaux
+<h2 id="file">Manipuler des fichiers locaux</h2>
 
 ```ts
 import { file } from "snek";
@@ -176,7 +188,7 @@ console.log(await notes.exists());
 
 Vous pouvez créer un objet fichier avec la fonction `file` et le manipuler.
 
-## Informations sur le processus
+<h2 id="process">Informations sur le processus</h2>
 
 ```ts
 import { process } from "snek";
@@ -188,7 +200,7 @@ process.exitCode = 0;
 
 Vous pouvez obtenir des informations sur le processus avec l’objet `process`.
 
-## Numéros de version
+<h2 id="semver">Numéros de version</h2>
 
 ```ts
 import { Semver } from "snek";

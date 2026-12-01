@@ -10,6 +10,17 @@
   _      "Reference")
 
 ## \(match lang
+  :zh_CN "目录"
+  :zh_TW "目錄"
+  :ja_JP "目次"
+  :ko_KR "목차"
+  :es_ES "Índice"
+  :fr_FR "Table des matières"
+  :de_DE "Inhaltsverzeichnis"
+  :pt_BR "Índice"
+  _      "Table of contents")
+
+- [\(match lang
   :zh_CN "HTTP 请求"
   :zh_TW "HTTP 請求"
   :ja_JP "HTTP リクエスト"
@@ -18,7 +29,98 @@
   :fr_FR "Requêtes HTTP"
   :de_DE "HTTP-Anfragen"
   :pt_BR "Requisições HTTP"
-  _      "HTTP requests")
+  _      "HTTP requests")](#http)
+- [\(match lang
+  :zh_CN "控制台"
+  :zh_TW "主控台"
+  :ja_JP "コンソール"
+  :ko_KR "콘솔"
+  :es_ES "Consola"
+  :fr_FR "Console"
+  :de_DE "Konsole"
+  :pt_BR "Console"
+  _      "Console")](#console)
+- [\(match lang
+  :zh_CN "执行命令"
+  :zh_TW "執行命令"
+  :ja_JP "コマンドの実行"
+  :ko_KR "명령 실행"
+  :es_ES "Ejecutar comandos"
+  :fr_FR "Exécuter des commandes"
+  :de_DE "Befehle ausführen"
+  :pt_BR "Executar comandos"
+  _      "Running commands")](#run-command)
+- [\(match lang
+  :zh_CN "处理二进制数据"
+  :zh_TW "處理二進位資料"
+  :ja_JP "バイナリデータの操作"
+  :ko_KR "바이너리 데이터 처리"
+  :es_ES "Trabajar con datos binarios"
+  :fr_FR "Manipuler des données binaires"
+  :de_DE "Binärdaten verarbeiten"
+  :pt_BR "Trabalhar com dados binários"
+  _      "Working with binary data")](#binary-data)
+- [\(match lang
+  :zh_CN "访问 S3"
+  :zh_TW "存取 S3"
+  :ja_JP "S3 へのアクセス"
+  :ko_KR "S3 접근"
+  :es_ES "Acceder a S3"
+  :fr_FR "Accéder à S3"
+  :de_DE "Auf S3 zugreifen"
+  :pt_BR "Acessar o S3"
+  _      "Accessing S3")](#s3)
+- [\(match lang
+  :zh_CN "命令行参数"
+  :zh_TW "命令列參數"
+  :ja_JP "コマンドライン引数"
+  :ko_KR "명령줄 인수"
+  :es_ES "Argumentos de línea de comandos"
+  :fr_FR "Arguments de ligne de commande"
+  :de_DE "Kommandozeilenargumente"
+  :pt_BR "Argumentos de linha de comando"
+  _      "Command-line arguments")](#cli)
+- [\(match lang
+  :zh_CN "本地文件交互"
+  :zh_TW "本機檔案互動"
+  :ja_JP "ローカルファイルの操作"
+  :ko_KR "로컬 파일 작업"
+  :es_ES "Trabajar con archivos locales"
+  :fr_FR "Manipuler des fichiers locaux"
+  :de_DE "Mit lokalen Dateien arbeiten"
+  :pt_BR "Trabalhar com arquivos locais"
+  _      "Working with local files")](#file)
+- [\(match lang
+  :zh_CN "进程信息"
+  :zh_TW "處理程序資訊"
+  :ja_JP "プロセス情報"
+  :ko_KR "프로세스 정보"
+  :es_ES "Información del proceso"
+  :fr_FR "Informations sur le processus"
+  :de_DE "Prozessinformationen"
+  :pt_BR "Informações do processo"
+  _      "Process information")](#process)
+- [\(match lang
+  :zh_CN "版本号"
+  :zh_TW "版本號"
+  :ja_JP "バージョン番号"
+  :ko_KR "버전 번호"
+  :es_ES "Números de versión"
+  :fr_FR "Numéros de version"
+  :de_DE "Versionsnummern"
+  :pt_BR "Números de versão"
+  _      "Version numbers")](#semver)
+
+<h2 id="http">\(match lang
+  :zh_CN "HTTP 请求"
+  :zh_TW "HTTP 請求"
+  :ja_JP "HTTP リクエスト"
+  :ko_KR "HTTP 요청"
+  :es_ES "Solicitudes HTTP"
+  :fr_FR "Requêtes HTTP"
+  :de_DE "HTTP-Anfragen"
+  :pt_BR "Requisições HTTP"
+  _      "HTTP requests")</h2>
 
 \(match lang
   :zh_CN "支持标准的 fetch API。"
@@ -37,16 +139,16 @@ if (!response.ok) throw new Error(`HTTP ${response.status}`);
 console.log(await response.text());
 ```
 
-## \(match lang
-  :zh_CN "控制台输出"
-  :zh_TW "主控台輸出"
-  :ja_JP "コンソール出力"
-  :ko_KR "콘솔 출력"
-  :es_ES "Salida de consola"
-  :fr_FR "Sortie console"
-  :de_DE "Konsolenausgabe"
-  :pt_BR "Saída do console"
-  _      "Console output")
+<h2 id="console">\(match lang
+  :zh_CN "控制台"
+  :zh_TW "主控台"
+  :ja_JP "コンソール"
+  :ko_KR "콘솔"
+  :es_ES "Consola"
+  :fr_FR "Console"
+  :de_DE "Konsole"
+  :pt_BR "Console"
+  _      "Console")</h2>
 
 \(match lang
   :zh_CN "支持标准的 console API。"
@@ -67,7 +169,7 @@ console.timeEnd("work");
 console.assert(1 + 1 === 2, "Unexpected result");
 ```
 
-## \(match lang
+<h2 id="run-command">\(match lang
   :zh_CN "执行命令"
   :zh_TW "執行命令"
   :ja_JP "コマンドの実行"
@@ -76,7 +178,7 @@ console.assert(1 + 1 === 2, "Unexpected result");
   :fr_FR "Exécuter des commandes"
   :de_DE "Befehle ausführen"
   :pt_BR "Executar comandos"
-  _      "Running commands")
+  _      "Running commands")</h2>
 
 \(match lang
   :zh_CN "直接执行命令，或用 `.text()` 拿到输出："
@@ -136,7 +238,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-## \(match lang
+<h2 id="binary-data">\(match lang
   :zh_CN "处理二进制数据"
   :zh_TW "處理二進位資料"
   :ja_JP "バイナリデータの操作"
@@ -145,7 +247,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
   :fr_FR "Manipuler des données binaires"
   :de_DE "Binärdaten verarbeiten"
   :pt_BR "Trabalhar com dados binários"
-  _      "Working with binary data")
+  _      "Working with binary data")</h2>
 
 \(match lang
   :zh_CN "`Buffer` 可以按字节修改；`Blob` 保存创建时的数据，不随原始 buffer 改变："
@@ -194,7 +296,7 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-## \(match lang
+<h2 id="s3">\(match lang
   :zh_CN "访问 S3"
   :zh_TW "存取 S3"
   :ja_JP "S3 へのアクセス"
@@ -203,7 +305,7 @@ console.log(await blob.slice(0, 2).text()); // "He"
   :fr_FR "Accéder à S3"
   :de_DE "Auf S3 zugreifen"
   :pt_BR "Acessar o S3"
-  _      "Accessing S3")
+  _      "Accessing S3")</h2>
 
 \(match lang
   :zh_CN "填入自己的凭据和存储桶名称，就可以读写对象："
@@ -318,7 +420,7 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-## \(match lang
+<h2 id="cli">\(match lang
   :zh_CN "命令行参数"
   :zh_TW "命令列參數"
   :ja_JP "コマンドライン引数"
@@ -327,7 +429,7 @@ console.log(await s3.file("hello.txt").text());
   :fr_FR "Arguments de ligne de commande"
   :de_DE "Kommandozeilenargumente"
   :pt_BR "Argumentos de linha de comando"
-  _      "Command-line arguments")
+  _      "Command-line arguments")</h2>
 
 \(match lang
   :zh_CN "你可以通过 `argv` 来获取命令行参数。"
@@ -422,7 +524,7 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
-## \(match lang
+<h2 id="file">\(match lang
   :zh_CN "本地文件交互"
   :zh_TW "本機檔案互動"
   :ja_JP "ローカルファイルの操作"
@@ -431,7 +533,7 @@ snek app.ts -- --name
   :fr_FR "Manipuler des fichiers locaux"
   :de_DE "Mit lokalen Dateien arbeiten"
   :pt_BR "Trabalhar com arquivos locais"
-  _      "Working with local files")
+  _      "Working with local files")</h2>
 
 ```ts
 import { file } from "snek";
@@ -454,7 +556,7 @@ console.log(await notes.exists());
   :pt_BR "Você pode criar um objeto de arquivo com a função `file` e interagir com ele."
   _      "Use the `file` function to create a file object and interact with it.")
 
-## \(match lang
+<h2 id="process">\(match lang
   :zh_CN "进程信息"
   :zh_TW "處理程序資訊"
   :ja_JP "プロセス情報"
@@ -463,7 +565,7 @@ console.log(await notes.exists());
   :fr_FR "Informations sur le processus"
   :de_DE "Prozessinformationen"
   :pt_BR "Informações do processo"
-  _      "Process information")
+  _      "Process information")</h2>
 
 ```ts
 import { process } from "snek";
@@ -484,7 +586,7 @@ process.exitCode = 0;
   :pt_BR "Você pode obter informações do processo com o objeto `process`."
   _      "Use the `process` object to access process information.")
 
-## \(match lang
+<h2 id="semver">\(match lang
   :zh_CN "版本号"
   :zh_TW "版本號"
   :ja_JP "バージョン番号"
@@ -493,7 +595,7 @@ process.exitCode = 0;
   :fr_FR "Numéros de version"
   :de_DE "Versionsnummern"
   :pt_BR "Números de versão"
-  _      "Version numbers")
+  _      "Version numbers")</h2>
 
 ```ts
 import { Semver } from "snek";

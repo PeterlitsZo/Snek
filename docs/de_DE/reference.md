@@ -1,6 +1,18 @@
 # Referenz
 
-## HTTP-Anfragen
+## Inhaltsverzeichnis
+
+- [HTTP-Anfragen](#http)
+- [Konsole](#console)
+- [Befehle ausführen](#run-command)
+- [Binärdaten verarbeiten](#binary-data)
+- [Auf S3 zugreifen](#s3)
+- [Kommandozeilenargumente](#cli)
+- [Mit lokalen Dateien arbeiten](#file)
+- [Prozessinformationen](#process)
+- [Versionsnummern](#semver)
+
+<h2 id="http">HTTP-Anfragen</h2>
 
 Die standardmäßige fetch API wird unterstützt.
 
@@ -10,7 +22,7 @@ if (!response.ok) throw new Error(`HTTP ${response.status}`);
 console.log(await response.text());
 ```
 
-## Konsolenausgabe
+<h2 id="console">Konsole</h2>
 
 Die standardmäßige console API wird unterstützt.
 
@@ -22,7 +34,7 @@ console.timeEnd("work");
 console.assert(1 + 1 === 2, "Unexpected result");
 ```
 
-## Befehle ausführen
+<h2 id="run-command">Befehle ausführen</h2>
 
 Führe einen Befehl aus oder lies seine Ausgabe mit `.text()`:
 
@@ -55,7 +67,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-## Binärdaten verarbeiten
+<h2 id="binary-data">Binärdaten verarbeiten</h2>
 
 Ein `Buffer` lässt sich byteweise ändern. Ein `Blob` behält die Daten vom
 Zeitpunkt seiner Erstellung, auch wenn sich der ursprüngliche Buffer ändert:
@@ -75,7 +87,7 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-## Auf S3 zugreifen
+<h2 id="s3">Auf S3 zugreifen</h2>
 
 Trage deine Zugangsdaten und den Bucket-Namen ein, um Objekte zu lesen und zu
 schreiben:
@@ -121,7 +133,7 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-## Kommandozeilenargumente
+<h2 id="cli">Kommandozeilenargumente</h2>
 
 Mit `argv` kannst du die Kommandozeilenargumente abrufen.
 
@@ -163,7 +175,7 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
-## Mit lokalen Dateien arbeiten
+<h2 id="file">Mit lokalen Dateien arbeiten</h2>
 
 ```ts
 import { file } from "snek";
@@ -177,7 +189,7 @@ console.log(await notes.exists());
 
 Mit der Funktion `file` kannst du ein Dateiobjekt erstellen und damit arbeiten.
 
-## Prozessinformationen
+<h2 id="process">Prozessinformationen</h2>
 
 ```ts
 import { process } from "snek";
@@ -189,7 +201,7 @@ process.exitCode = 0;
 
 Über das Objekt `process` kannst du Informationen zum Prozess abrufen.
 
-## Versionsnummern
+<h2 id="semver">Versionsnummern</h2>
 
 ```ts
 import { Semver } from "snek";

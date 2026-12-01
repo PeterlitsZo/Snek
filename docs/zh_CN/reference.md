@@ -1,6 +1,18 @@
 # 参考
 
-## HTTP 请求
+## 目录
+
+- [HTTP 请求](#http)
+- [控制台](#console)
+- [执行命令](#run-command)
+- [处理二进制数据](#binary-data)
+- [访问 S3](#s3)
+- [命令行参数](#cli)
+- [本地文件交互](#file)
+- [进程信息](#process)
+- [版本号](#semver)
+
+<h2 id="http">HTTP 请求</h2>
 
 支持标准的 fetch API。
 
@@ -10,7 +22,7 @@ if (!response.ok) throw new Error(`HTTP ${response.status}`);
 console.log(await response.text());
 ```
 
-## 控制台输出
+<h2 id="console">控制台</h2>
 
 支持标准的 console API。
 
@@ -22,7 +34,7 @@ console.timeEnd("work");
 console.assert(1 + 1 === 2, "Unexpected result");
 ```
 
-## 执行命令
+<h2 id="run-command">执行命令</h2>
 
 直接执行命令，或用 `.text()` 拿到输出：
 
@@ -55,7 +67,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-## 处理二进制数据
+<h2 id="binary-data">处理二进制数据</h2>
 
 `Buffer` 可以按字节修改；`Blob` 保存创建时的数据，不随原始 buffer 改变：
 
@@ -74,7 +86,7 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-## 访问 S3
+<h2 id="s3">访问 S3</h2>
 
 填入自己的凭据和存储桶名称，就可以读写对象：
 
@@ -117,7 +129,7 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-## 命令行参数
+<h2 id="cli">命令行参数</h2>
 
 你可以通过 `argv` 来获取命令行参数。
 
@@ -159,7 +171,7 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
-## 本地文件交互
+<h2 id="file">本地文件交互</h2>
 
 ```ts
 import { file } from "snek";
@@ -173,7 +185,7 @@ console.log(await notes.exists());
 
 可以通过 `file` 函数创建对应的文件对象并交互。
 
-## 进程信息
+<h2 id="process">进程信息</h2>
 
 ```ts
 import { process } from "snek";
@@ -185,7 +197,7 @@ process.exitCode = 0;
 
 可以通过 `process` 对象了解进程相关信息。
 
-## 版本号
+<h2 id="semver">版本号</h2>
 
 ```ts
 import { Semver } from "snek";

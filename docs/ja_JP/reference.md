@@ -1,6 +1,18 @@
 # リファレンス
 
-## HTTP リクエスト
+## 目次
+
+- [HTTP リクエスト](#http)
+- [コンソール](#console)
+- [コマンドの実行](#run-command)
+- [バイナリデータの操作](#binary-data)
+- [S3 へのアクセス](#s3)
+- [コマンドライン引数](#cli)
+- [ローカルファイルの操作](#file)
+- [プロセス情報](#process)
+- [バージョン番号](#semver)
+
+<h2 id="http">HTTP リクエスト</h2>
 
 標準の fetch API をサポートしています。
 
@@ -10,7 +22,7 @@ if (!response.ok) throw new Error(`HTTP ${response.status}`);
 console.log(await response.text());
 ```
 
-## コンソール出力
+<h2 id="console">コンソール</h2>
 
 標準の console API をサポートしています。
 
@@ -22,7 +34,7 @@ console.timeEnd("work");
 console.assert(1 + 1 === 2, "Unexpected result");
 ```
 
-## コマンドの実行
+<h2 id="run-command">コマンドの実行</h2>
 
 コマンドを実行するか、`.text()` で出力を取得します。
 
@@ -55,7 +67,7 @@ for await (let line of $`printf 'first\nsecond\n'`.lines()) {
 }
 ```
 
-## バイナリデータの操作
+<h2 id="binary-data">バイナリデータの操作</h2>
 
 `Buffer` はバイト単位で変更できます。`Blob` は作成時のデータを保持し、元の
 buffer を変更しても影響を受けません。
@@ -75,7 +87,7 @@ console.log(blob.type); // "text/plain"
 console.log(await blob.slice(0, 2).text()); // "He"
 ```
 
-## S3 へのアクセス
+<h2 id="s3">S3 へのアクセス</h2>
 
 自分の認証情報とバケット名を設定すると、オブジェクトを読み書きできます。
 
@@ -120,7 +132,7 @@ let s3 = new S3Client({
 console.log(await s3.file("hello.txt").text());
 ```
 
-## コマンドライン引数
+<h2 id="cli">コマンドライン引数</h2>
 
 `argv` でコマンドライン引数を取得できます。
 
@@ -162,7 +174,7 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
-## ローカルファイルの操作
+<h2 id="file">ローカルファイルの操作</h2>
 
 ```ts
 import { file } from "snek";
@@ -176,7 +188,7 @@ console.log(await notes.exists());
 
 `file` 関数でファイルオブジェクトを作成し、操作できます。
 
-## プロセス情報
+<h2 id="process">プロセス情報</h2>
 
 ```ts
 import { process } from "snek";
@@ -188,7 +200,7 @@ process.exitCode = 0;
 
 `process` オブジェクトでプロセスに関する情報を取得できます。
 
-## バージョン番号
+<h2 id="semver">バージョン番号</h2>
 
 ```ts
 import { Semver } from "snek";
