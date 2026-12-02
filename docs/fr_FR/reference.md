@@ -10,6 +10,7 @@
 - [Arguments de ligne de commande](#cli)
 - [Manipuler des fichiers locaux](#file)
 - [Informations sur le processus](#process)
+- [Métadonnées du script](#import-meta)
 - [Numéros de version](#semver)
 
 <h2 id="http">Requêtes HTTP</h2>
@@ -174,6 +175,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` renvoie un objet contenant les champs suivants :
+
+- `args` : un tableau de chaînes contenant les arguments positionnels.
+- `options` : un objet contenant les options analysées.
+
+Exemples de résultats :
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">Manipuler des fichiers locaux</h2>
 
 ```ts
@@ -198,7 +220,34 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-Vous pouvez obtenir des informations sur le processus avec l’objet `process`.
+Les propriétés et méthodes suivantes sont prises en charge :
+
+- `process.argv`: Tableau des arguments de ligne de commande. `process.argv[0]`
+  est le chemin de l’exécutable Snek et `process.argv[1]` est le chemin absolu
+  du script.
+- `process.execPath`: Chemin absolu de l’exécutable Snek.
+- `process.pid`: PID du processus courant.
+- `process.platform`: Nom du système d’exploitation, par exemple `"darwin"`,
+  `"linux"` ou `"win32"`.
+- `process.arch`: Architecture du processeur, par exemple `"x64"`, `"arm64"` ou
+  `"ia32"`.
+- `process.env`: Objet contenant les variables d’environnement.
+- `process.cwd()`: Renvoie le chemin absolu du répertoire de travail actuel du
+  script.
+- `process.chdir(path)`: Change le répertoire de travail du script.
+- `process.exitCode`: Code de sortie lorsque le script termine normalement son
+  exécution.
+- `process.exit(code?)`: Termine immédiatement le processus.
+
+<h2 id="import-meta">Métadonnées du script</h2>
+
+Vous pouvez obtenir les métadonnées du script avec `import.meta`. Propriétés
+prises en charge :
+
+- `import.meta.dir`: Chemin absolu du répertoire contenant le script.
+- `import.meta.file`: Nom du fichier du script, par exemple `"app.ts"`.
+- `import.meta.path`: Chemin absolu du fichier du script.
+- `import.meta.url`: URL `file:` du fichier du script.
 
 <h2 id="semver">Numéros de version</h2>
 

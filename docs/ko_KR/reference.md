@@ -10,6 +10,7 @@
 - [명령줄 인수](#cli)
 - [로컬 파일 작업](#file)
 - [프로세스 정보](#process)
+- [스크립트 메타 정보](#import-meta)
 - [버전 번호](#semver)
 
 <h2 id="http">HTTP 요청</h2>
@@ -174,6 +175,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()`는 다음 필드가 포함된 객체를 반환합니다:
+
+- `args`: 위치 인수로 구성된 문자열 배열.
+- `options`: 파싱된 옵션 객체.
+
+파싱 결과의 예시입니다:
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">로컬 파일 작업</h2>
 
 ```ts
@@ -198,7 +220,28 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-`process` 객체로 프로세스 관련 정보를 확인할 수 있습니다.
+다음 속성과 메서드를 지원합니다:
+
+- `process.argv`: 명령줄 인수 배열입니다. `process.argv[0]`은 Snek 실행 파일
+  경로이고 `process.argv[1]`은 스크립트의 절대 경로입니다.
+- `process.execPath`: Snek 실행 파일의 절대 경로.
+- `process.pid`: 현재 프로세스의 PID.
+- `process.platform`: 운영 체제 이름. 예: `"darwin"`, `"linux"`, `"win32"`.
+- `process.arch`: CPU 아키텍처. 예: `"x64"`, `"arm64"`, `"ia32"`.
+- `process.env`: 환경 변수 객체.
+- `process.cwd()`: 현재 스크립트 작업 디렉터리의 절대 경로를 반환합니다.
+- `process.chdir(path)`: 스크립트 작업 디렉터리를 변경합니다.
+- `process.exitCode`: 스크립트 실행이 정상적으로 끝났을 때의 종료 코드.
+- `process.exit(code?)`: 프로세스를 즉시 종료합니다.
+
+<h2 id="import-meta">스크립트 메타 정보</h2>
+
+`import.meta`로 스크립트 메타 정보를 가져올 수 있습니다. 지원하는 속성:
+
+- `import.meta.dir`: 스크립트 파일이 있는 디렉터리의 절대 경로.
+- `import.meta.file`: 스크립트 파일 이름. 예: `"app.ts"`.
+- `import.meta.path`: 스크립트 파일의 절대 경로.
+- `import.meta.url`: 스크립트 파일의 `file:` URL.
 
 <h2 id="semver">버전 번호</h2>
 

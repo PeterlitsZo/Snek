@@ -10,6 +10,7 @@
 - [コマンドライン引数](#cli)
 - [ローカルファイルの操作](#file)
 - [プロセス情報](#process)
+- [スクリプトのメタ情報](#import-meta)
 - [バージョン番号](#semver)
 
 <h2 id="http">HTTP リクエスト</h2>
@@ -174,6 +175,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` は次のフィールドを持つオブジェクトを返します。
+
+- `args`。位置引数の文字列配列。
+- `options`。解析されたオプションのオブジェクト。
+
+解析結果の例：
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">ローカルファイルの操作</h2>
 
 ```ts
@@ -198,7 +220,28 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-`process` オブジェクトでプロセスに関する情報を取得できます。
+次のプロパティとメソッドをサポートしています。
+
+- `process.argv`: コマンドライン引数の配列。`process.argv[0]` は Snek 実行ファイ
+  ルのパス、`process.argv[1]` はスクリプトの絶対パスです。
+- `process.execPath`: Snek 実行ファイルの絶対パス。
+- `process.pid`: 現在のプロセスの PID。
+- `process.platform`: OS 名。例：`"darwin"`、`"linux"`、`"win32"`。
+- `process.arch`: CPU アーキテクチャ。例：`"x64"`、`"arm64"`、`"ia32"`。
+- `process.env`: 環境変数のオブジェクト。
+- `process.cwd()`: 現在のスクリプトの作業ディレクトリの絶対パスを返します。
+- `process.chdir(path)`: スクリプトの作業ディレクトリを変更します。
+- `process.exitCode`: スクリプトが正常に実行を終えたときの終了コード。
+- `process.exit(code?)`: プロセスを直ちに終了します。
+
+<h2 id="import-meta">スクリプトのメタ情報</h2>
+
+`import.meta` でスクリプトのメタ情報を取得できます。対応するプロパティ：
+
+- `import.meta.dir`: スクリプトファイルがあるディレクトリの絶対パス。
+- `import.meta.file`: スクリプトのファイル名。例：`"app.ts"`。
+- `import.meta.path`: スクリプトファイルの絶対パス。
+- `import.meta.url`: スクリプトファイルの `file:` URL。
 
 <h2 id="semver">バージョン番号</h2>
 

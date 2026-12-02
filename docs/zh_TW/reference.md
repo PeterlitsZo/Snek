@@ -10,6 +10,7 @@
 - [命令列參數](#cli)
 - [本機檔案互動](#file)
 - [處理程序資訊](#process)
+- [腳本中繼資訊](#import-meta)
 - [版本號](#semver)
 
 <h2 id="http">HTTP 請求</h2>
@@ -171,6 +172,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` 回傳一個物件，包含以下欄位：
+
+- `args`。由位置參數組成的字串陣列。
+- `options`。解析後的選項物件。
+
+以下是對應的解析範例：
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">本機檔案互動</h2>
 
 ```ts
@@ -195,7 +217,28 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-可以透過 `process` 物件取得處理程序相關資訊。
+支援以下屬性和方法：
+
+- `process.argv`。命令列參數陣列，其中 `process.argv[0]` 為 Snek 執行檔路徑，而
+  `process.argv[1]` 為腳本絕對路徑。
+- `process.execPath`。Snek 執行檔的絕對路徑。
+- `process.pid`。目前處理程序的 PID。
+- `process.platform`。作業系統名稱，例如 `"darwin"`、`"linux"`、`"win32"`。
+- `process.arch`。CPU 架構，例如 `"x64"`、`"arm64"`、`"ia32"`。
+- `process.env`。環境變數物件。
+- `process.cwd()`。回傳目前腳本工作目錄的絕對路徑。
+- `process.chdir(path)`。切換腳本工作目錄。
+- `process.exitCode`。腳本正常執行結束時的結束碼。
+- `process.exit(code?)`。立即結束處理程序。
+
+<h2 id="import-meta">腳本中繼資訊</h2>
+
+透過 `import.meta` 可以取得腳本的中繼資訊。支援：
+
+- `import.meta.dir`。腳本檔案所在目錄的絕對路徑。
+- `import.meta.file`。腳本檔名，例如 `"app.ts"`。
+- `import.meta.path`。腳本檔案的絕對路徑。
+- `import.meta.url`。腳本檔案的 `file:` URL。
 
 <h2 id="semver">版本號</h2>
 

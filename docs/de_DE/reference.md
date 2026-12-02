@@ -10,6 +10,7 @@
 - [Kommandozeilenargumente](#cli)
 - [Mit lokalen Dateien arbeiten](#file)
 - [Prozessinformationen](#process)
+- [Skript-Metadaten](#import-meta)
 - [Versionsnummern](#semver)
 
 <h2 id="http">HTTP-Anfragen</h2>
@@ -175,6 +176,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` gibt ein Objekt mit folgenden Feldern zurück:
+
+- `args`: ein String-Array mit den Positionsargumenten.
+- `options`: ein Objekt mit den geparsten Optionen.
+
+Beispiele für die Ergebnisse:
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">Mit lokalen Dateien arbeiten</h2>
 
 ```ts
@@ -199,7 +221,35 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-Über das Objekt `process` kannst du Informationen zum Prozess abrufen.
+Folgende Eigenschaften und Methoden werden unterstützt:
+
+- `process.argv`: Array der Kommandozeilenargumente. `process.argv[0]` ist der
+  Pfad zur ausführbaren Snek-Datei und `process.argv[1]` der absolute
+  Skriptpfad.
+- `process.execPath`: Absoluter Pfad zur ausführbaren Snek-Datei.
+- `process.pid`: PID des aktuellen Prozesses.
+- `process.platform`: Name des Betriebssystems, zum Beispiel `"darwin"`,
+  `"linux"` oder `"win32"`.
+- `process.arch`: CPU-Architektur, zum Beispiel `"x64"`, `"arm64"` oder
+  `"ia32"`.
+- `process.env`: Objekt mit den Umgebungsvariablen.
+- `process.cwd()`: Gibt den absoluten Pfad des aktuellen Arbeitsverzeichnisses
+  des Skripts zurück.
+- `process.chdir(path)`: Wechselt das Arbeitsverzeichnis des Skripts.
+- `process.exitCode`: Exit-Code, wenn das Skript seine Ausführung regulär
+  beendet.
+- `process.exit(code?)`: Beendet den Prozess sofort.
+
+<h2 id="import-meta">Skript-Metadaten</h2>
+
+Mit `import.meta` kannst du die Metadaten des Skripts abrufen. Unterstützt
+werden:
+
+- `import.meta.dir`: Absoluter Pfad des Verzeichnisses, das die Skriptdatei
+  enthält.
+- `import.meta.file`: Dateiname des Skripts, zum Beispiel `"app.ts"`.
+- `import.meta.path`: Absoluter Pfad der Skriptdatei.
+- `import.meta.url`: `file:`-URL der Skriptdatei.
 
 <h2 id="semver">Versionsnummern</h2>
 

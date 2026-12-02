@@ -10,6 +10,7 @@
 - [Argumentos de linha de comando](#cli)
 - [Trabalhar com arquivos locais](#file)
 - [Informações do processo](#process)
+- [Metadados do script](#import-meta)
 - [Números de versão](#semver)
 
 <h2 id="http">Requisições HTTP</h2>
@@ -174,6 +175,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` retorna um objeto com os seguintes campos:
+
+- `args`: um array de strings com os argumentos posicionais.
+- `options`: um objeto com as opções analisadas.
+
+Exemplos dos resultados da análise:
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">Trabalhar com arquivos locais</h2>
 
 ```ts
@@ -198,7 +220,34 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-Você pode obter informações do processo com o objeto `process`.
+As seguintes propriedades e métodos são compatíveis:
+
+- `process.argv`: Array de argumentos de linha de comando. `process.argv[0]` é o
+  caminho do executável do Snek e `process.argv[1]` é o caminho absoluto do
+  script.
+- `process.execPath`: Caminho absoluto do executável do Snek.
+- `process.pid`: PID do processo atual.
+- `process.platform`: Nome do sistema operacional, por exemplo `"darwin"`,
+  `"linux"` ou `"win32"`.
+- `process.arch`: Arquitetura da CPU, por exemplo `"x64"`, `"arm64"` ou
+  `"ia32"`.
+- `process.env`: Objeto de variáveis de ambiente.
+- `process.cwd()`: Retorna o caminho absoluto do diretório de trabalho atual do
+  script.
+- `process.chdir(path)`: Altera o diretório de trabalho do script.
+- `process.exitCode`: Código de saída quando o script termina sua execução
+  normalmente.
+- `process.exit(code?)`: Encerra o processo imediatamente.
+
+<h2 id="import-meta">Metadados do script</h2>
+
+Você pode obter os metadados do script com `import.meta`. Propriedades
+disponíveis:
+
+- `import.meta.dir`: Caminho absoluto do diretório que contém o script.
+- `import.meta.file`: Nome do arquivo do script, por exemplo `"app.ts"`.
+- `import.meta.path`: Caminho absoluto do arquivo do script.
+- `import.meta.url`: URL `file:` do arquivo do script.
 
 <h2 id="semver">Números de versão</h2>
 

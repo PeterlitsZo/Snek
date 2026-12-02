@@ -22,3 +22,22 @@ To write a good Snek script:
 - Use `$` to invoke other programs.
 - Use `S3Client` to access S3 services.
 - Use `Cli` to parse command-line arguments.
+- Use `fetch` to deal with HTTP request.
+- Use `file` to build object to access file in filesystem.
+- Use `process` to get more informations about process, arch, etc.
+
+### Handle command-line arguments
+
+```ts
+const cli = new Cli();
+cli.option('--type [type]', 'Choose a project type', {
+  default: 'node',
+});
+cli.option('--name <name>', 'Provide your name');
+cli.help();
+cli.version('0.1.0');
+const { options } = cli.parse();
+if (options.version || options.help) {
+  process.exit(0);
+}
+```

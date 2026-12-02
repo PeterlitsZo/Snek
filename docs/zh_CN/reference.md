@@ -10,6 +10,7 @@
 - [命令行参数](#cli)
 - [本地文件交互](#file)
 - [进程信息](#process)
+- [脚本元信息](#import-meta)
 - [版本号](#semver)
 
 <h2 id="http">HTTP 请求</h2>
@@ -171,6 +172,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` 返回一个对象，包括字段：
+
+- `args`。位置参数组成的字符串数组。
+- `options`。解析后的选项对象。
+
+这里为对应解析的例子：
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">本地文件交互</h2>
 
 ```ts
@@ -195,7 +217,28 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-可以通过 `process` 对象了解进程相关信息。
+支持如下属性和方法：
+
+- `process.argv`。命令行参数数组，其中 `process.argv[0]` 为 Snek 可执行文件路
+  径，而 `process.argv[1]` 为脚本绝对路径。
+- `process.execPath`。Snek 可执行文件的绝对路径。
+- `process.pid`。当前进程 PID。
+- `process.platform`。操作系统名称，例如 `"darwin"`、`"linux"`、`"win32"`。
+- `process.arch`。CPU 架构，例如 `"x64"`、`"arm64"`、`"ia32"`。
+- `process.env`。环境变量对象。
+- `process.cwd()`。返回当前脚本工作目录的绝对路径。
+- `process.chdir(path)`。切换脚本工作目录。
+- `process.exitCode`。脚本正常执行结束时的退出码。
+- `process.exit(code?)`。立即结束进程。
+
+<h2 id="import-meta">脚本元信息</h2>
+
+通过 `import.meta` 可以获取脚本的元信息。支持：
+
+- `import.meta.dir`。脚本文件所在目录的绝对路径。
+- `import.meta.file`。脚本文件名，例如 `"app.ts"`。
+- `import.meta.path`。脚本文件的绝对路径。
+- `import.meta.url`。脚本文件的 `file:` URL。
 
 <h2 id="semver">版本号</h2>
 

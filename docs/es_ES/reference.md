@@ -10,6 +10,7 @@
 - [Argumentos de línea de comandos](#cli)
 - [Trabajar con archivos locales](#file)
 - [Información del proceso](#process)
+- [Metadatos del script](#import-meta)
 - [Números de versión](#semver)
 
 <h2 id="http">Solicitudes HTTP</h2>
@@ -174,6 +175,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` devuelve un objeto con estos campos:
+
+- `args`: un array de cadenas con los argumentos posicionales.
+- `options`: un objeto con las opciones analizadas.
+
+Ejemplos de los resultados del análisis:
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">Trabajar con archivos locales</h2>
 
 ```ts
@@ -198,7 +220,33 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-Puedes obtener información del proceso mediante el objeto `process`.
+Se admiten las siguientes propiedades y métodos:
+
+- `process.argv`: Array de argumentos de línea de comandos. `process.argv[0]` es
+  la ruta del ejecutable de Snek y `process.argv[1]` es la ruta absoluta del
+  script.
+- `process.execPath`: Ruta absoluta del ejecutable de Snek.
+- `process.pid`: PID del proceso actual.
+- `process.platform`: Nombre del sistema operativo, por ejemplo `"darwin"`,
+  `"linux"` o `"win32"`.
+- `process.arch`: Arquitectura de CPU, por ejemplo `"x64"`, `"arm64"` o
+  `"ia32"`.
+- `process.env`: Objeto de variables de entorno.
+- `process.cwd()`: Devuelve la ruta absoluta del directorio de trabajo actual
+  del script.
+- `process.chdir(path)`: Cambia el directorio de trabajo del script.
+- `process.exitCode`: Código de salida cuando el script termina su ejecución
+  normalmente.
+- `process.exit(code?)`: Termina el proceso inmediatamente.
+
+<h2 id="import-meta">Metadatos del script</h2>
+
+Puedes obtener los metadatos del script mediante `import.meta`. Se admiten:
+
+- `import.meta.dir`: Ruta absoluta del directorio que contiene el script.
+- `import.meta.file`: Nombre del archivo del script, por ejemplo `"app.ts"`.
+- `import.meta.path`: Ruta absoluta del archivo del script.
+- `import.meta.url`: URL `file:` del archivo del script.
 
 <h2 id="semver">Números de versión</h2>
 

@@ -101,6 +101,16 @@
   :pt_BR "Informações do processo"
   _      "Process information")](#process)
 - [\(match lang
+  :zh_CN "脚本元信息"
+  :zh_TW "腳本中繼資訊"
+  :ja_JP "スクリプトのメタ情報"
+  :ko_KR "스크립트 메타 정보"
+  :es_ES "Metadatos del script"
+  :fr_FR "Métadonnées du script"
+  :de_DE "Skript-Metadaten"
+  :pt_BR "Metadados do script"
+  _      "Script metadata")](#import-meta)
+- [\(match lang
   :zh_CN "版本号"
   :zh_TW "版本號"
   :ja_JP "バージョン番号"
@@ -524,6 +534,94 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+\(match lang
+  :zh_CN """
+    | `cli.parse()` 返回一个对象，包括字段：
+    |
+    | - `args`。位置参数组成的字符串数组。
+    | - `options`。解析后的选项对象。
+    |
+    | 这里为对应解析的例子：
+  """
+  :zh_TW """
+    | `cli.parse()` 回傳一個物件，包含以下欄位：
+    |
+    | - `args`。由位置參數組成的字串陣列。
+    | - `options`。解析後的選項物件。
+    |
+    | 以下是對應的解析範例：
+  """
+  :ja_JP """
+    | `cli.parse()` は次のフィールドを持つオブジェクトを返します。
+    |
+    | - `args`。位置引数の文字列配列。
+    | - `options`。解析されたオプションのオブジェクト。
+    |
+    | 解析結果の例：
+  """
+  :ko_KR """
+    | `cli.parse()`는 다음 필드가 포함된 객체를 반환합니다:
+    |
+    | - `args`: 위치 인수로 구성된 문자열 배열.
+    | - `options`: 파싱된 옵션 객체.
+    |
+    | 파싱 결과의 예시입니다:
+  """
+  :es_ES """
+    | `cli.parse()` devuelve un objeto con estos campos:
+    |
+    | - `args`: un array de cadenas con los argumentos posicionales.
+    | - `options`: un objeto con las opciones analizadas.
+    |
+    | Ejemplos de los resultados del análisis:
+  """
+  :fr_FR """
+    | `cli.parse()` renvoie un objet contenant les champs suivants :
+    |
+    | - `args` : un tableau de chaînes contenant les arguments positionnels.
+    | - `options` : un objet contenant les options analysées.
+    |
+    | Exemples de résultats :
+  """
+  :de_DE """
+    | `cli.parse()` gibt ein Objekt mit folgenden Feldern zurück:
+    |
+    | - `args`: ein String-Array mit den Positionsargumenten.
+    | - `options`: ein Objekt mit den geparsten Optionen.
+    |
+    | Beispiele für die Ergebnisse:
+  """
+  :pt_BR """
+    | `cli.parse()` retorna um objeto com os seguintes campos:
+    |
+    | - `args`: um array de strings com os argumentos posicionais.
+    | - `options`: um objeto com as opções analisadas.
+    |
+    | Exemplos dos resultados da análise:
+  """
+  _ """
+    | `cli.parse()` returns an object with these fields:
+    |
+    | - `args`: an array of strings containing positional arguments.
+    | - `options`: an object containing the parsed options.
+    |
+    | Here are examples of the parsing results:
+  """)
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">\(match lang
   :zh_CN "本地文件交互"
   :zh_TW "本機檔案互動"
@@ -576,15 +674,245 @@ process.exitCode = 0;
 ```
 
 \(match lang
-  :zh_CN "可以通过 `process` 对象了解进程相关信息。"
-  :zh_TW "可以透過 `process` 物件取得處理程序相關資訊。"
-  :ja_JP "`process` オブジェクトでプロセスに関する情報を取得できます。"
-  :ko_KR "`process` 객체로 프로세스 관련 정보를 확인할 수 있습니다."
-  :es_ES "Puedes obtener información del proceso mediante el objeto `process`."
-  :fr_FR "Vous pouvez obtenir des informations sur le processus avec l’objet `process`."
-  :de_DE "Über das Objekt `process` kannst du Informationen zum Prozess abrufen."
-  :pt_BR "Você pode obter informações do processo com o objeto `process`."
-  _      "Use the `process` object to access process information.")
+  :zh_CN "支持如下属性和方法："
+  :zh_TW "支援以下屬性和方法："
+  :ja_JP "次のプロパティとメソッドをサポートしています。"
+  :ko_KR "다음 속성과 메서드를 지원합니다:"
+  :es_ES "Se admiten las siguientes propiedades y métodos:"
+  :fr_FR "Les propriétés et méthodes suivantes sont prises en charge :"
+  :de_DE "Folgende Eigenschaften und Methoden werden unterstützt:"
+  :pt_BR "As seguintes propriedades e métodos são compatíveis:"
+  _ "The following properties and methods are supported:")
+
+\(match lang
+  :zh_CN """
+    | - `process.argv`。命令行参数数组，其中 `process.argv[0]` 为 Snek 可执行文件路
+    |   径，而 `process.argv[1]` 为脚本绝对路径。
+    | - `process.execPath`。Snek 可执行文件的绝对路径。
+    | - `process.pid`。当前进程 PID。
+    | - `process.platform`。操作系统名称，例如 `"darwin"`、`"linux"`、`"win32"`。
+    | - `process.arch`。CPU 架构，例如 `"x64"`、`"arm64"`、`"ia32"`。
+    | - `process.env`。环境变量对象。
+    | - `process.cwd()`。返回当前脚本工作目录的绝对路径。
+    | - `process.chdir(path)`。切换脚本工作目录。
+    | - `process.exitCode`。脚本正常执行结束时的退出码。
+    | - `process.exit(code?)`。立即结束进程。
+  """
+  :zh_TW """
+    | - `process.argv`。命令列參數陣列，其中 `process.argv[0]` 為 Snek 執行檔路徑，而
+    |   `process.argv[1]` 為腳本絕對路徑。
+    | - `process.execPath`。Snek 執行檔的絕對路徑。
+    | - `process.pid`。目前處理程序的 PID。
+    | - `process.platform`。作業系統名稱，例如 `"darwin"`、`"linux"`、`"win32"`。
+    | - `process.arch`。CPU 架構，例如 `"x64"`、`"arm64"`、`"ia32"`。
+    | - `process.env`。環境變數物件。
+    | - `process.cwd()`。回傳目前腳本工作目錄的絕對路徑。
+    | - `process.chdir(path)`。切換腳本工作目錄。
+    | - `process.exitCode`。腳本正常執行結束時的結束碼。
+    | - `process.exit(code?)`。立即結束處理程序。
+  """
+  :ja_JP """
+    | - `process.argv`: コマンドライン引数の配列。`process.argv[0]` は Snek 実行ファイ
+    |   ルのパス、`process.argv[1]` はスクリプトの絶対パスです。
+    | - `process.execPath`: Snek 実行ファイルの絶対パス。
+    | - `process.pid`: 現在のプロセスの PID。
+    | - `process.platform`: OS 名。例：`"darwin"`、`"linux"`、`"win32"`。
+    | - `process.arch`: CPU アーキテクチャ。例：`"x64"`、`"arm64"`、`"ia32"`。
+    | - `process.env`: 環境変数のオブジェクト。
+    | - `process.cwd()`: 現在のスクリプトの作業ディレクトリの絶対パスを返します。
+    | - `process.chdir(path)`: スクリプトの作業ディレクトリを変更します。
+    | - `process.exitCode`: スクリプトが正常に実行を終えたときの終了コード。
+    | - `process.exit(code?)`: プロセスを直ちに終了します。
+  """
+  :ko_KR """
+    | - `process.argv`: 명령줄 인수 배열입니다. `process.argv[0]`은 Snek 실행 파일
+    |   경로이고 `process.argv[1]`은 스크립트의 절대 경로입니다.
+    | - `process.execPath`: Snek 실행 파일의 절대 경로.
+    | - `process.pid`: 현재 프로세스의 PID.
+    | - `process.platform`: 운영 체제 이름. 예: `"darwin"`, `"linux"`, `"win32"`.
+    | - `process.arch`: CPU 아키텍처. 예: `"x64"`, `"arm64"`, `"ia32"`.
+    | - `process.env`: 환경 변수 객체.
+    | - `process.cwd()`: 현재 스크립트 작업 디렉터리의 절대 경로를 반환합니다.
+    | - `process.chdir(path)`: 스크립트 작업 디렉터리를 변경합니다.
+    | - `process.exitCode`: 스크립트 실행이 정상적으로 끝났을 때의 종료 코드.
+    | - `process.exit(code?)`: 프로세스를 즉시 종료합니다.
+  """
+  :es_ES """
+    | - `process.argv`: Array de argumentos de línea de comandos. `process.argv[0]` es
+    |   la ruta del ejecutable de Snek y `process.argv[1]` es la ruta absoluta del
+    |   script.
+    | - `process.execPath`: Ruta absoluta del ejecutable de Snek.
+    | - `process.pid`: PID del proceso actual.
+    | - `process.platform`: Nombre del sistema operativo, por ejemplo `"darwin"`,
+    |   `"linux"` o `"win32"`.
+    | - `process.arch`: Arquitectura de CPU, por ejemplo `"x64"`, `"arm64"` o
+    |   `"ia32"`.
+    | - `process.env`: Objeto de variables de entorno.
+    | - `process.cwd()`: Devuelve la ruta absoluta del directorio de trabajo actual
+    |   del script.
+    | - `process.chdir(path)`: Cambia el directorio de trabajo del script.
+    | - `process.exitCode`: Código de salida cuando el script termina su ejecución
+    |   normalmente.
+    | - `process.exit(code?)`: Termina el proceso inmediatamente.
+  """
+  :fr_FR """
+    | - `process.argv`: Tableau des arguments de ligne de commande. `process.argv[0]`
+    |   est le chemin de l’exécutable Snek et `process.argv[1]` est le chemin absolu
+    |   du script.
+    | - `process.execPath`: Chemin absolu de l’exécutable Snek.
+    | - `process.pid`: PID du processus courant.
+    | - `process.platform`: Nom du système d’exploitation, par exemple `"darwin"`,
+    |   `"linux"` ou `"win32"`.
+    | - `process.arch`: Architecture du processeur, par exemple `"x64"`, `"arm64"` ou
+    |   `"ia32"`.
+    | - `process.env`: Objet contenant les variables d’environnement.
+    | - `process.cwd()`: Renvoie le chemin absolu du répertoire de travail actuel du
+    |   script.
+    | - `process.chdir(path)`: Change le répertoire de travail du script.
+    | - `process.exitCode`: Code de sortie lorsque le script termine normalement son
+    |   exécution.
+    | - `process.exit(code?)`: Termine immédiatement le processus.
+  """
+  :de_DE """
+    | - `process.argv`: Array der Kommandozeilenargumente. `process.argv[0]` ist der
+    |   Pfad zur ausführbaren Snek-Datei und `process.argv[1]` der absolute
+    |   Skriptpfad.
+    | - `process.execPath`: Absoluter Pfad zur ausführbaren Snek-Datei.
+    | - `process.pid`: PID des aktuellen Prozesses.
+    | - `process.platform`: Name des Betriebssystems, zum Beispiel `"darwin"`,
+    |   `"linux"` oder `"win32"`.
+    | - `process.arch`: CPU-Architektur, zum Beispiel `"x64"`, `"arm64"` oder
+    |   `"ia32"`.
+    | - `process.env`: Objekt mit den Umgebungsvariablen.
+    | - `process.cwd()`: Gibt den absoluten Pfad des aktuellen Arbeitsverzeichnisses
+    |   des Skripts zurück.
+    | - `process.chdir(path)`: Wechselt das Arbeitsverzeichnis des Skripts.
+    | - `process.exitCode`: Exit-Code, wenn das Skript seine Ausführung regulär
+    |   beendet.
+    | - `process.exit(code?)`: Beendet den Prozess sofort.
+  """
+  :pt_BR """
+    | - `process.argv`: Array de argumentos de linha de comando. `process.argv[0]` é o
+    |   caminho do executável do Snek e `process.argv[1]` é o caminho absoluto do
+    |   script.
+    | - `process.execPath`: Caminho absoluto do executável do Snek.
+    | - `process.pid`: PID do processo atual.
+    | - `process.platform`: Nome do sistema operacional, por exemplo `"darwin"`,
+    |   `"linux"` ou `"win32"`.
+    | - `process.arch`: Arquitetura da CPU, por exemplo `"x64"`, `"arm64"` ou
+    |   `"ia32"`.
+    | - `process.env`: Objeto de variáveis de ambiente.
+    | - `process.cwd()`: Retorna o caminho absoluto do diretório de trabalho atual do
+    |   script.
+    | - `process.chdir(path)`: Altera o diretório de trabalho do script.
+    | - `process.exitCode`: Código de saída quando o script termina sua execução
+    |   normalmente.
+    | - `process.exit(code?)`: Encerra o processo imediatamente.
+  """
+  _ """
+    | - `process.argv`: Command-line argument array. `process.argv[0]` is the path to
+    |   the Snek executable and `process.argv[1]` is the absolute script path.
+    | - `process.execPath`: Absolute path to the Snek executable.
+    | - `process.pid`: Current process PID.
+    | - `process.platform`: Operating system name, such as `"darwin"`, `"linux"`, or
+    |   `"win32"`.
+    | - `process.arch`: CPU architecture, such as `"x64"`, `"arm64"`, or `"ia32"`.
+    | - `process.env`: Environment variable object.
+    | - `process.cwd()`: Returns the absolute path of the script’s current working
+    |   directory.
+    | - `process.chdir(path)`: Changes the script’s working directory.
+    | - `process.exitCode`: Exit code used when the script finishes execution
+    |   normally.
+    | - `process.exit(code?)`: Terminates the process immediately.
+  """)
+
+<h2 id="import-meta">\(match lang
+  :zh_CN "脚本元信息"
+  :zh_TW "腳本中繼資訊"
+  :ja_JP "スクリプトのメタ情報"
+  :ko_KR "스크립트 메타 정보"
+  :es_ES "Metadatos del script"
+  :fr_FR "Métadonnées du script"
+  :de_DE "Skript-Metadaten"
+  :pt_BR "Metadados do script"
+  _ "Script metadata")</h2>
+
+\(match lang
+  :zh_CN "通过 `import.meta` 可以获取脚本的元信息。支持："
+  :zh_TW "透過 `import.meta` 可以取得腳本的中繼資訊。支援："
+  :ja_JP "`import.meta` でスクリプトのメタ情報を取得できます。対応するプロパティ："
+  :ko_KR "`import.meta`로 스크립트 메타 정보를 가져올 수 있습니다. 지원하는 속성:"
+  :es_ES "Puedes obtener los metadatos del script mediante `import.meta`. Se admiten:"
+  :fr_FR """
+    | Vous pouvez obtenir les métadonnées du script avec `import.meta`. Propriétés
+    | prises en charge :
+  """
+  :de_DE """
+    | Mit `import.meta` kannst du die Metadaten des Skripts abrufen. Unterstützt
+    | werden:
+  """
+  :pt_BR """
+    | Você pode obter os metadados do script com `import.meta`. Propriedades
+    | disponíveis:
+  """
+  _ "Use `import.meta` to access script metadata. Supported properties:")
+
+\(match lang
+  :zh_CN """
+    | - `import.meta.dir`。脚本文件所在目录的绝对路径。
+    | - `import.meta.file`。脚本文件名，例如 `"app.ts"`。
+    | - `import.meta.path`。脚本文件的绝对路径。
+    | - `import.meta.url`。脚本文件的 `file:` URL。
+  """
+  :zh_TW """
+    | - `import.meta.dir`。腳本檔案所在目錄的絕對路徑。
+    | - `import.meta.file`。腳本檔名，例如 `"app.ts"`。
+    | - `import.meta.path`。腳本檔案的絕對路徑。
+    | - `import.meta.url`。腳本檔案的 `file:` URL。
+  """
+  :ja_JP """
+    | - `import.meta.dir`: スクリプトファイルがあるディレクトリの絶対パス。
+    | - `import.meta.file`: スクリプトのファイル名。例：`"app.ts"`。
+    | - `import.meta.path`: スクリプトファイルの絶対パス。
+    | - `import.meta.url`: スクリプトファイルの `file:` URL。
+  """
+  :ko_KR """
+    | - `import.meta.dir`: 스크립트 파일이 있는 디렉터리의 절대 경로.
+    | - `import.meta.file`: 스크립트 파일 이름. 예: `"app.ts"`.
+    | - `import.meta.path`: 스크립트 파일의 절대 경로.
+    | - `import.meta.url`: 스크립트 파일의 `file:` URL.
+  """
+  :es_ES """
+    | - `import.meta.dir`: Ruta absoluta del directorio que contiene el script.
+    | - `import.meta.file`: Nombre del archivo del script, por ejemplo `"app.ts"`.
+    | - `import.meta.path`: Ruta absoluta del archivo del script.
+    | - `import.meta.url`: URL `file:` del archivo del script.
+  """
+  :fr_FR """
+    | - `import.meta.dir`: Chemin absolu du répertoire contenant le script.
+    | - `import.meta.file`: Nom du fichier du script, par exemple `"app.ts"`.
+    | - `import.meta.path`: Chemin absolu du fichier du script.
+    | - `import.meta.url`: URL `file:` du fichier du script.
+  """
+  :de_DE """
+    | - `import.meta.dir`: Absoluter Pfad des Verzeichnisses, das die Skriptdatei
+    |   enthält.
+    | - `import.meta.file`: Dateiname des Skripts, zum Beispiel `"app.ts"`.
+    | - `import.meta.path`: Absoluter Pfad der Skriptdatei.
+    | - `import.meta.url`: `file:`-URL der Skriptdatei.
+  """
+  :pt_BR """
+    | - `import.meta.dir`: Caminho absoluto do diretório que contém o script.
+    | - `import.meta.file`: Nome do arquivo do script, por exemplo `"app.ts"`.
+    | - `import.meta.path`: Caminho absoluto do arquivo do script.
+    | - `import.meta.url`: URL `file:` do arquivo do script.
+  """
+  _ """
+    | - `import.meta.dir`: Absolute path of the directory containing the script file.
+    | - `import.meta.file`: Script filename, such as `"app.ts"`.
+    | - `import.meta.path`: Absolute path of the script file.
+    | - `import.meta.url`: The script file’s `file:` URL.
+  """)
 
 <h2 id="semver">\(match lang
   :zh_CN "版本号"

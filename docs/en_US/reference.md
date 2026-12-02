@@ -10,6 +10,7 @@
 - [Command-line arguments](#cli)
 - [Working with local files](#file)
 - [Process information](#process)
+- [Script metadata](#import-meta)
 - [Version numbers](#semver)
 
 <h2 id="http">HTTP requests</h2>
@@ -174,6 +175,27 @@ snek app.ts --version
 snek app.ts -- --name
 ```
 
+`cli.parse()` returns an object with these fields:
+
+- `args`: an array of strings containing positional arguments.
+- `options`: an object containing the parsed options.
+
+Here are examples of the parsing results:
+
+```
+$ snek foobar.ts --type web --name Alice
+{ args: [], options: { type: 'web', name: 'Alice' } }
+
+$ snek foobar.ts
+{ args: [], options: { type: 'node' } }
+
+$ snek foobar.ts --type
+{ args: [], options: { type: true } }
+
+$ snek foobar.ts -- --name
+{ args: ['--name'], options: { type: 'node' } }
+```
+
 <h2 id="file">Working with local files</h2>
 
 ```ts
@@ -198,7 +220,31 @@ process.env.APP_MODE = "development";
 process.exitCode = 0;
 ```
 
-Use the `process` object to access process information.
+The following properties and methods are supported:
+
+- `process.argv`: Command-line argument array. `process.argv[0]` is the path to
+  the Snek executable and `process.argv[1]` is the absolute script path.
+- `process.execPath`: Absolute path to the Snek executable.
+- `process.pid`: Current process PID.
+- `process.platform`: Operating system name, such as `"darwin"`, `"linux"`, or
+  `"win32"`.
+- `process.arch`: CPU architecture, such as `"x64"`, `"arm64"`, or `"ia32"`.
+- `process.env`: Environment variable object.
+- `process.cwd()`: Returns the absolute path of the script’s current working
+  directory.
+- `process.chdir(path)`: Changes the script’s working directory.
+- `process.exitCode`: Exit code used when the script finishes execution
+  normally.
+- `process.exit(code?)`: Terminates the process immediately.
+
+<h2 id="import-meta">Script metadata</h2>
+
+Use `import.meta` to access script metadata. Supported properties:
+
+- `import.meta.dir`: Absolute path of the directory containing the script file.
+- `import.meta.file`: Script filename, such as `"app.ts"`.
+- `import.meta.path`: Absolute path of the script file.
+- `import.meta.url`: The script file’s `file:` URL.
 
 <h2 id="semver">Version numbers</h2>
 
