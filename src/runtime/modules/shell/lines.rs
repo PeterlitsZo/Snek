@@ -9,6 +9,7 @@ use boa_engine::{
 };
 use boa_gc::{Finalize, Trace};
 
+use super::template::ShellWords;
 use super::{ShellEnvironment, line_process::LineProcess, shell_error};
 
 /// One iterator owns the stream; command completion observes the same process.
@@ -61,7 +62,7 @@ impl Class for LineIterator {
 }
 
 pub(super) fn create(
-    input: JsResult<Vec<String>>,
+    input: JsResult<ShellWords>,
     environment: ShellEnvironment,
     context: &mut Context,
 ) -> JsResult<JsObject> {

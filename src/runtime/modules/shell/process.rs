@@ -2,6 +2,7 @@ use std::process::Stdio;
 
 use boa_engine::JsResult;
 
+use super::template::ShellWords;
 use super::{ShellEnvironment, environment::PreparedCommand, shell_error};
 
 /// Output routing, fixed when the command starts. Stdin stays inherited.
@@ -23,11 +24,11 @@ pub(super) struct ProcessOutput {
 }
 
 pub(super) async fn run_shell(
-    words: Vec<String>,
+    words: ShellWords,
     mode: OutputMode,
     environment: ShellEnvironment,
 ) -> JsResult<ProcessOutput> {
-    let program = &words[0];
+    let program = words.program();
     let mut command = match environment.prepare(&words).map_err(shell_error)? {
         PreparedCommand::External(command) => command,
         PreparedCommand::Builtin(code) => {

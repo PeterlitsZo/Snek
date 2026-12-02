@@ -1,8 +1,44 @@
 use boa_engine::{Context, JsArgs, JsResult, JsValue, js_string, object::builtins::JsArray};
+use boa_gc::{Finalize, Trace};
 
 use super::shell_error;
 
-pub(super) fn template_shell(args: &[JsValue], context: &mut Context) -> JsResult<Vec<String>> {
+#[derive(Clone, Trace, Finalize)]
+pub(super) struct ShellWords {
+    words: Vec<ShellWord>,
+}
+
+#[derive(Clone, Default, Trace, Finalize)]
+struct ShellWord {
+    text: String,
+    expand_home: bool,
+}
+
+impl ShellWords {
+    pub(super) fn program(&self) -> &str {
+        &self.words[0].text
+    }
+
+    pub(super) fn expand(&self, home: Option<&str>) -> Result<Vec<String>, String> {
+        self.words
+            .iter()
+            .map(|word| {
+                let mut text = word.text.clone();
+                if word.expand_home {
+                    if let Some(home) = home {
+                        text.replace_range(..1, home);
+                    }
+                }
+                if text.contains('\0') {
+                    return Err("shell arguments cannot contain NUL".into());
+                }
+                Ok(text)
+            })
+            .collect()
+    }
+}
+
+pub(super) fn template_shell(args: &[JsValue], context: &mut Context) -> JsResult<ShellWords> {
     let template = args
         .get_or_undefined(0)
         .as_object()
@@ -56,32 +92,27 @@ fn interpolate(lexer: &mut ShellLexer, value: &JsValue, context: &mut Context) -
     Ok(())
 }
 
-/// Splits a template into a command and arguments; interpolated values stay literal.
+/// The lexer, to split a template into a command and arguments.
 #[derive(Default)]
 struct ShellLexer {
-    // Completed words; the first is the command name.
-    words: Vec<String>,
-    // Current word, assembled from template segments and interpolated values.
-    word: String,
-    // Distinguishes no word from an empty word created by quotes or
-    // interpolation.
-    started: bool,
+    // Completed words.
+    words: Vec<ShellWord>,
+    // Current word.
+    word: ShellWord,
+    // If the word is building now.
+    word_started: bool,
     // Open single or double quote, or None when outside quotes.
     quote: Option<char>,
 }
 
 impl ShellLexer {
-    /// Appends an interpolated value without interpreting spaces, quotes, or
-    /// operators. For example, `pre${"a b"}post` produces one argument:
-    /// "prea bpost".
+    /// Appends an interpolated value.
     fn interpolate(&mut self, value: &str) {
-        self.started = true;
-        self.word.push_str(value);
+        self.word_started = true;
+        self.word.text.push_str(value);
     }
 
-    /// Parses template text: unquoted whitespace separates words; quotes and
-    /// escapes protect text. Keeps the current word and quote state across
-    /// segments, so quotes can span interpolations.
+    /// Parses template text.
     fn segment(&mut self, text: &str) -> Result<(), String> {
         let mut chars = text.chars().peekable();
         while let Some(ch) = chars.next() {
@@ -90,30 +121,34 @@ impl ShellLexer {
                 if ch == '\'' {
                     self.quote = None;
                 } else {
-                    self.word.push(ch);
+                    self.word.text.push(ch);
                 }
                 continue;
             }
+
+            // Otherwises...
             match ch {
                 '\\' => {
                     let next = chars.next().ok_or("dangling escape in shell template")?;
-                    // In double quotes preserve backslashes except before
-                    // quotes, backslashes, dollars, backticks, and line
-                    // continuations.
                     if self.quote == Some('"') && !matches!(next, '"' | '\\' | '$' | '`' | '\n') {
-                        self.word.push('\\');
+                        self.word.text.push('\\');
                     }
                     if next != '\n' {
-                        self.started = true;
-                        self.word.push(next);
+                        self.word_started = true;
+                        self.word.text.push(next);
                     }
                 }
+                '~' if !self.word_started && self.quote.is_none() => {
+                    self.word.expand_home = true;
+                    self.word_started = true;
+                    self.word.text.push(ch);
+                }
                 '"' => {
-                    self.started = true;
+                    self.word_started = true;
                     self.quote = if self.quote.is_some() { None } else { Some(ch) };
                 }
                 '\'' if self.quote.is_none() => {
-                    self.started = true;
+                    self.word_started = true;
                     self.quote = Some(ch);
                 }
                 '`' => return Err("shell substitution is not supported".into()),
@@ -127,8 +162,8 @@ impl ShellLexer {
                 }
                 ch if ch.is_whitespace() && self.quote.is_none() => self.push_word(),
                 _ => {
-                    self.started = true;
-                    self.word.push(ch);
+                    self.word_started = true;
+                    self.word.text.push(ch);
                 }
             }
         }
@@ -138,26 +173,28 @@ impl ShellLexer {
     /// Collects the current word at a separator or end of input, ignoring
     /// repeated whitespace.
     fn push_word(&mut self) {
-        if self.started {
-            self.words.push(std::mem::take(&mut self.word));
-            self.started = false;
+        if self.word_started {
+            let mut word = std::mem::take(&mut self.word);
+            word.expand_home &= word.text == "~" || word.text.starts_with("~/");
+            self.words.push(word);
+            self.word_started = false;
         }
     }
 
     /// Collects the last word and validates closed quotes, a nonempty command,
     /// and no NUL bytes.
-    fn finish(mut self) -> Result<Vec<String>, String> {
+    fn finish(mut self) -> Result<ShellWords, String> {
         if self.quote.is_some() {
             return Err("unclosed quote in shell template".into());
         }
         self.push_word();
-        if self.words.first().is_none_or(String::is_empty) {
+        if self.words.first().is_none_or(|word| word.text.is_empty()) {
             return Err("shell must name a nonempty program".into());
         }
-        if self.words.iter().any(|word| word.contains('\0')) {
+        if self.words.iter().any(|word| word.text.contains('\0')) {
             return Err("shell arguments cannot contain NUL".into());
         }
-        Ok(self.words)
+        Ok(ShellWords { words: self.words })
     }
 }
 
@@ -168,7 +205,7 @@ mod tests {
     fn lex(text: &str) -> Result<Vec<String>, String> {
         let mut lexer = ShellLexer::default();
         lexer.segment(text)?;
-        lexer.finish()
+        lexer.finish()?.expand(None)
     }
 
     #[test]
@@ -242,7 +279,7 @@ mod tests {
                 lexer.interpolate(value);
                 lexer.segment(&format!("{quote} tail")).unwrap();
                 assert_eq!(
-                    lexer.finish().unwrap(),
+                    lexer.finish().unwrap().expand(None).unwrap(),
                     ["echo", value, "tail"],
                     "{quote:?}, {value:?}"
                 );
@@ -252,7 +289,10 @@ mod tests {
         lexer.segment("echo pre").unwrap();
         lexer.interpolate("mid dle");
         lexer.segment("post").unwrap();
-        assert_eq!(lexer.finish().unwrap(), ["echo", "premid dlepost"]);
+        assert_eq!(
+            lexer.finish().unwrap().expand(None).unwrap(),
+            ["echo", "premid dlepost"]
+        );
 
         for (prefix, value) in [("", ""), ("echo ", "a\0b")] {
             let mut lexer = ShellLexer::default();

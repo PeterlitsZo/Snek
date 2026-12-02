@@ -12,6 +12,7 @@ use tokio::{
     sync::{Mutex, mpsc, watch},
 };
 
+use super::template::ShellWords;
 use super::{ShellEnvironment, environment::PreparedCommand};
 
 #[derive(Clone)]
@@ -42,7 +43,7 @@ pub(super) struct LineProcess {
 }
 
 struct Pending {
-    words: Vec<String>,
+    words: ShellWords,
     environment: ShellEnvironment,
     sender: mpsc::Sender<Vec<u8>>,
     status: watch::Sender<Status>,
@@ -54,7 +55,7 @@ struct Reader {
 }
 
 impl LineProcess {
-    pub(super) fn new(words: Vec<String>, environment: ShellEnvironment) -> Self {
+    pub(super) fn new(words: ShellWords, environment: ShellEnvironment) -> Self {
         let (sender, receiver) = mpsc::channel(1);
         let (cancel, _) = watch::channel(false);
         let (status_sender, status) = watch::channel(None);
@@ -185,7 +186,7 @@ async fn stop(child: &mut Child, program: &str) -> Outcome {
 
 /// Read at most one queued line ahead; a slow consumer applies pipe backpressure.
 async fn produce(
-    words: Vec<String>,
+    words: ShellWords,
     environment: ShellEnvironment,
     sender: &mpsc::Sender<Vec<u8>>,
     mut cancel: watch::Receiver<bool>,
@@ -193,7 +194,7 @@ async fn produce(
     if *cancel.borrow() {
         return Err(Failure::Cancelled);
     }
-    let program = &words[0];
+    let program = words.program();
     let mut command = match environment.prepare(&words).map_err(Failure::Process)? {
         PreparedCommand::External(command) => command,
         PreparedCommand::Builtin(0) => return Ok(()),

@@ -9,6 +9,7 @@ use boa_engine::{
 };
 use boa_gc::{Finalize, Trace};
 
+use super::template::ShellWords;
 use super::{
     ShellEnvironment, lines, output,
     process::{OutputMode, run_shell},
@@ -25,7 +26,7 @@ struct ShellCommand {
 #[derive(Trace, Finalize)]
 enum CommandState {
     // Preserve parsing errors until the command is consumed.
-    Pending(JsResult<Vec<String>>),
+    Pending(JsResult<ShellWords>),
     // Keep the sole iterator and its process state alive for completion waits.
     Streaming(JsObject),
     // The promise retains both running and settled execution state.
@@ -303,7 +304,7 @@ fn command_finally(this: &JsValue, args: &[JsValue], context: &mut Context) -> J
 
 /// Wrap parsed arguments or a parsing error in a lazy command without starting a process.
 pub(super) fn create(
-    input: JsResult<Vec<String>>,
+    input: JsResult<ShellWords>,
     environment: ShellEnvironment,
     context: &mut Context,
 ) -> JsResult<JsValue> {

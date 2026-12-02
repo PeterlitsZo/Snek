@@ -4,6 +4,11 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Expand unquoted `~` and `~/...` in `$` using `HOME`, including command-local
+  `.env()` overrides, while preserving quoted, escaped, and interpolated values.
+
 ## [0.2.0-alpha.4] - 2026-11-30
 
 ### Added
