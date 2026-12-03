@@ -11,24 +11,28 @@ use clap::{
     version,
     override_usage = "snek [OPTIONS] <FILE> [ARGS]...",
     after_help = "Arguments after FILE are passed unchanged to the script.",
-    about = "A collection of practical utilities with a TypeScript scripting runtime"
+    about = "A collection of practical utilities with a JavaScript and TypeScript scripting runtime"
 )]
 pub(crate) struct Args {
-    /// TypeScript file to execute.
+    /// JavaScript or TypeScript file to execute.
     #[arg(value_name = "FILE", value_parser = PathBufValueParser::new().try_map(validate_script))]
     pub(crate) script: PathBuf,
     #[arg(skip)]
     pub(crate) argv: Vec<String>,
 }
 
+/// Check if we support the script by path.
 fn validate_script(path: PathBuf) -> Result<PathBuf, String> {
-    if path.extension() != Some(OsStr::new("ts"))
-        || path
-            .file_name()
-            .is_some_and(|name| name.as_encoded_bytes().ends_with(b".d.ts"))
-    {
-        return Err("expected a .ts script (declaration files are not executable)".into());
+    let extension = path.extension().unwrap_or_default();
+    let is_js_or_ts = [OsStr::new("js"), OsStr::new("ts")].contains(&extension);
+
+    let filename = path.file_name();
+    let is_d_ts = filename.is_some_and(|name| name.as_encoded_bytes().ends_with(b".d.ts"));
+
+    if !is_js_or_ts || is_d_ts {
+        return Err("expected a .js or .ts script (declaration files are not executable)".into());
     }
+
     Ok(path)
 }
 

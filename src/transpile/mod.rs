@@ -15,7 +15,13 @@ use oxc::{
 pub(crate) fn transpile(path: &Path, source: &str) -> Result<String> {
     // Parse it.
     let allocator = Allocator::default();
-    let parsed = Parser::new(&allocator, source, SourceType::ts()).parse();
+    let ext = path.extension();
+    let source_type = if ext.is_some_and(|extension| extension == "js") {
+        SourceType::mjs()
+    } else {
+        SourceType::ts()
+    };
+    let parsed = Parser::new(&allocator, source, source_type).parse();
     diagnostics_to_result(path, source, parsed.diagnostics).context("parse")?;
     let mut program = parsed.program;
 

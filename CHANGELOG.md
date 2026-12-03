@@ -6,6 +6,8 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Support running `.js` files with the same utilities and script arguments as
+  `.ts` files.
 - Expand unquoted `~` and `~/...` in `$` using `HOME`, including command-local
   `.env()` overrides, while preserving quoted, escaped, and interpolated values.
 
@@ -13,8 +15,8 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Expand array interpolations in `$` into separate literal arguments, preserving
-  empty strings and special characters and omitting empty arrays.
+- Expand array interpolations in `$` into separate literal arguments,
+  preserving empty strings and special characters and omitting empty arrays.
 - Support the `exit` builtin for `$` with exit codes from 0 to 255, including
   captured output and line streaming, without terminating the script.
 - Add `process.exit(code?)` to exit immediately with an integer code from 0 to
@@ -29,21 +31,23 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Extend S3 with conditional uploads, metadata, configurable request timeouts,
-  HEAD statistics, existence checks, deletion, binary helpers, and file presigning.
-- Added the immutable `Semver` class with version parsing, bump operations, and string conversion.
+  HEAD statistics, existence checks, deletion, binary helpers, and file
+  presigning.
+- Added the immutable `Semver` class with version parsing, bump operations, and
+  string conversion.
 
 ### Fixed
 
 - Use Hickory pure-Rust DNS resolution for fetch and S3 instead of system
-  getaddrinfo, avoiding musl resolver limitations for internal hostnames.
-  Use system DNS configuration without falling back to public DNS servers.
+  getaddrinfo, avoiding musl resolver limitations for internal hostnames. Use
+  system DNS configuration without falling back to public DNS servers.
 
 ## [0.2.0-alpha.2] - 2026-11-25
 
 ### Changed
 
-- Replace the Boa global `process` with `import { process } from "snek"`.
-  Add process metadata, shared working-directory changes, runtime-local mutable
+- Replace the Boa global `process` with `import { process } from "snek"`. Add
+  process metadata, shared working-directory changes, runtime-local mutable
   environment variables inherited by child commands, and graceful `exitCode`.
   The existing `argv` export shares the same array as `process.argv`.
 
@@ -51,8 +55,8 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Add lazy `file()` references with asynchronous text, JSON, binary, and Blob
   reads, overwrite and append writes, and existence checks.
-- Support CAC-style CLI commands, aliases, positional arguments, command options,
-  and synchronous or asynchronous actions.
+- Support CAC-style CLI commands, aliases, positional arguments, command
+  options, and synchronous or asynchronous actions.
 - Support `import.meta.dir`, `file`, `path`, and `url` with TypeScript
   declarations.
 
@@ -77,7 +81,7 @@ Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Initial release of Snek.
 
-[Unreleased]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.4...HEAD
+[unreleased]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.4...HEAD
 [0.2.0-alpha.4]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.3...v0.2.0-alpha.4
 [0.2.0-alpha.3]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.2...v0.2.0-alpha.3
 [0.2.0-alpha.2]: https://github.com/PeterlitsZo/Snek/compare/v0.2.0-alpha.1...v0.2.0-alpha.2
