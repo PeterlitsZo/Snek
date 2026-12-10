@@ -15,6 +15,16 @@ let output = await $`echo "Hello World"`.text();
 
 See the [reference](./reference.md) for all the capabilities Snek provides.
 
+## Type declarations
+
+TypeScript declarations are published on npm as `@peterlits/snek`. Install them
+as a development dependency using the `snek` alias so TypeScript can resolve
+imports from `"snek"`:
+
+```sh
+npm install --save-dev snek@npm:@peterlits/snek
+```
+
 ## Conventions
 
 To write a good Snek script:
